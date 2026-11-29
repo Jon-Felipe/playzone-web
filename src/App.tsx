@@ -9,6 +9,7 @@ import ReviewPage from './pages/ReviewPage/ReviewPage';
 import LoginPage from './pages/LoginPage/LoginPage';
 import RegisterPage from './pages/RegisterPage/RegisterPage';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
+import GamesPage from './pages/GamesPage/GamesPage';
 
 // components
 import SiteLayout from './components/Layouts/SiteLayout';
@@ -24,6 +25,7 @@ function App() {
           <Route path='login' element={<LoginPage />} />
           <Route path='register' element={<RegisterPage />} />
           <Route path='profile' element={<ProfilePage />} />
+          <Route path='games/:id' element={<GamesPage />} />
           <Route path='cart' element={<CheckoutLayout />}>
             <Route index element={<CartPage />} />
             <Route path='payment' element={<PaymentPage />} />

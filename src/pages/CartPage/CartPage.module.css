@@ -1,0 +1,25 @@
+.cartItems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.emptyCart {
+  padding: var(--spacing-2xl);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.emptyCart h2 {
+  margin: 0 0 var(--spacing-sm);
+  font-size: var(--text-xl);
+}
+
+.emptyCart p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}

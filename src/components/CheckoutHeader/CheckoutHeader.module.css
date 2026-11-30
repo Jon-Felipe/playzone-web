@@ -100,6 +100,11 @@
   color: var(--text-primary);
 }
 
+.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .stepNumber {
   width: 24px;
   height: 24px;
@@ -123,6 +128,17 @@
 .stepLabel {
   font-size: var(--text-sm);
   font-weight: 600;
+}
+
+.completed,
+.completed .stepLabel {
+  color: var(--tertiary);
+}
+
+.completed .stepNumber {
+  background: color-mix(in srgb, var(--tertiary) 18%, transparent);
+  color: var(--tertiary);
+  box-shadow: none;
 }
 
 .separator {

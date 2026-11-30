@@ -5,15 +5,35 @@
   padding: var(--spacing-xl) var(--spacing-2xl);
 }
 
+.content {
+  margin-top: var(--spacing-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: var(--spacing-lg);
+}
+
+.main {
+  min-width: 0;
+}
+
 @media (max-width: 1100px) {
   .layout {
     padding-inline: var(--spacing-lg);
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr) 320px;
   }
 }
 
 @media (max-width: 760px) {
   .layout {
     padding: var(--spacing-md);
+  }
+
+  .content {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -1,5 +1,33 @@
+import { useAppSelector } from '../../app/hooks';
+import CartGameCard from './components/CartGameCard/CartGameCard';
+import { games } from '../../extras/dummy_data';
+import styles from './CartPage.module.css';
+
 function CartPage() {
-  return null;
+  const cartItems = useAppSelector((state) => state.cart.items);
+
+  return (
+    <div className={styles.cartItems}>
+      {cartItems.length === 0 ? (
+        <section className={styles.emptyCart}>
+          <h2>Your cart is empty</h2>
+          <p>Explore the store and add a game to get started.</p>
+        </section>
+      ) : (
+        cartItems.map((item) => {
+          const game = games.find((currentGame) => currentGame.id === item.id);
+
+          return game ? (
+            <CartGameCard
+              item={item}
+              game={game}
+              key={`${item.id}-${item.editionId}`}
+            />
+          ) : null;
+        })
+      )}
+    </div>
+  );
 }
 
 export default CartPage;

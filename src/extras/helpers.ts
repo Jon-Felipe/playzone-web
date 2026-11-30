@@ -1,4 +1,26 @@
+import type { CartItem } from '../features/cart/cartSlice';
 import type { Game, GameEdition } from '../types/game';
+
+const TAX_RATE = 0.08;
+const XP_PER_DOLLAR = 10;
+
+const roundToCents = (value: number) => Math.round(value * 100) / 100;
+
+export function getOrderTotals(items: CartItem[]) {
+  const itemCount = items.reduce((total, item) => total + item.quantity, 0);
+  const subtotal = roundToCents(
+    items.reduce((total, item) => total + item.price * item.quantity, 0),
+  );
+  const tax = roundToCents(subtotal * TAX_RATE);
+
+  return {
+    itemCount,
+    subtotal,
+    tax,
+    total: roundToCents(subtotal + tax),
+    xp: Math.floor(subtotal * XP_PER_DOLLAR),
+  };
+}
 
 const releaseDateFormatter = new Intl.DateTimeFormat('en', {
   month: 'short',

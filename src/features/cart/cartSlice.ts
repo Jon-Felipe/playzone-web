@@ -16,10 +16,12 @@ type CartItemId = Pick<CartItem, 'id' | 'editionId'>;
 
 interface CartState {
   items: CartItem[];
+  cartStep: number;
 }
 
 const initialState: CartState = {
   items: [],
+  cartStep: 0,
 };
 
 const cartSlice = createSlice({
@@ -49,9 +51,14 @@ const cartSlice = createSlice({
     },
     clearCart: (state) => {
       state.items = [];
+      state.cartStep = 0;
+    },
+    completeStep: (state, action: PayloadAction<number>) => {
+      state.cartStep = Math.max(state.cartStep, action.payload);
     },
   },
 });
 
-export const { addItem, removeItem, clearCart } = cartSlice.actions;
+export const { addItem, removeItem, clearCart, completeStep } =
+  cartSlice.actions;
 export default cartSlice.reducer;

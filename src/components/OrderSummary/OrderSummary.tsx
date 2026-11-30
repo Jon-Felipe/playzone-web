@@ -1,0 +1,127 @@
+import { Link, useLocation } from 'react-router';
+import {
+  FiArrowRight,
+  FiCreditCard,
+  FiLock,
+  FiShield,
+  FiZap,
+} from 'react-icons/fi';
+import { FaApplePay, FaCcVisa, FaCcMastercard, FaPaypal } from 'react-icons/fa';
+
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
+import { completeStep } from '../../features/cart/cartSlice';
+import { formatPrice, getOrderTotals } from '../../extras/helpers';
+import styles from './OrderSummary.module.css';
+
+const benefits = [
+  {
+    icon: FiShield,
+    text: '14-day automated refund policy applies',
+    color: 'green',
+  },
+  {
+    icon: FiZap,
+    text: 'Direct library assignment & global keys',
+    color: 'cyan',
+  },
+  {
+    icon: FiLock,
+    text: '256-bit TLS encrypted transaction',
+    color: 'purple',
+  },
+] as const;
+
+const proceedRoutes: Record<
+  string,
+  { label: string; to: string; completes?: number }
+> = {
+  '/cart': { label: 'Proceed to Payment', to: '/cart/payment', completes: 1 },
+  '/cart/payment': { label: 'Review Order', to: '/cart/review', completes: 2 },
+  '/cart/review': { label: 'Complete Purchase', to: '/cart/review' },
+};
+
+function OrderSummary() {
+  const dispatch = useAppDispatch();
+  const { pathname } = useLocation();
+  const items = useAppSelector((state) => state.cart.items);
+  const { itemCount, subtotal, tax, total, xp } = getOrderTotals(items);
+  const action = proceedRoutes[pathname] ?? proceedRoutes['/cart'];
+  const isCartEmpty = items.length === 0;
+
+  return (
+    <aside className={styles.orderSummary}>
+      <div className={styles.header}>
+        <div>
+          <span>CHECKOUT SUMMARY</span>
+          <h2>Order Summary</h2>
+        </div>
+        <FiCreditCard aria-hidden='true' />
+      </div>
+
+      <div className={styles.lines}>
+        <div>
+          <span>Items ({itemCount})</span>
+          <strong>{formatPrice(subtotal)}</strong>
+        </div>
+        <div>
+          <span>Estimated sales tax</span>
+          <strong>{formatPrice(tax)}</strong>
+        </div>
+        <div className={styles.xpRow}>
+          <span>
+            <FiZap aria-hidden='true' />
+            Playzone XP earned
+          </span>
+          <strong>+{xp.toLocaleString()} XP</strong>
+        </div>
+      </div>
+
+      <div className={styles.totalRow}>
+        <span>Total Due</span>
+        <strong>{formatPrice(total)}</strong>
+      </div>
+
+      {isCartEmpty ? (
+        <button type='button' className={styles.proceedButton} disabled>
+          {action.label}
+          <FiArrowRight aria-hidden='true' />
+        </button>
+      ) : (
+        <Link
+          to={action.to}
+          className={styles.proceedButton}
+          onClick={() => {
+            if (action.completes) dispatch(completeStep(action.completes));
+          }}
+        >
+          {action.label}
+          <FiArrowRight aria-hidden='true' />
+        </Link>
+      )}
+
+      <div className={styles.payments}>
+        <span>Accepted payments</span>
+        <div>
+          <FaCcVisa aria-label='Visa' />
+          <FaCcMastercard aria-label='Mastercard' />
+          <FaPaypal aria-label='PayPal' />
+          <FaApplePay aria-label='Apple Pay' />
+        </div>
+      </div>
+
+      <div className={styles.benefits}>
+        {benefits.map(({ icon: Icon, text, color }) => (
+          <div className={styles.benefit} key={text}>
+            <Icon
+              className={`${styles.benefitIcon} ${styles[color]}`}
+              aria-hidden='true'
+            />
+            <span>{text}</span>
+          </div>
+        ))}
+      </div>
+    </aside>
+  );
+}
+
+export default OrderSummary;

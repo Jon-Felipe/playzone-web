@@ -1,20 +1,16 @@
 import { Fragment } from 'react';
 import { NavLink } from 'react-router';
-import { FiMinus } from 'react-icons/fi';
+import { FiCheck, FiMinus } from 'react-icons/fi';
 
 import { useAppSelector } from '../../app/hooks';
+import { checkoutSteps, isStepUnlocked } from '../../extras/checkoutSteps';
 import styles from './CheckoutHeader.module.css';
-
-const steps = [
-  { number: 1, label: 'Cart Summary', to: '/cart' },
-  { number: 2, label: 'Payment Method', to: '/cart/payment' },
-  { number: 3, label: 'Review & Keys', to: '/cart/review' },
-];
 
 function CheckoutHeader() {
   const itemCount = useAppSelector((state) =>
     state.cart.items.reduce((total, item) => total + item.quantity, 0),
   );
+  const cartStep = useAppSelector((state) => state.cart.cartStep);
 
   return (
     <header className={styles.header}>
@@ -34,24 +30,46 @@ function CheckoutHeader() {
       </div>
 
       <nav className={styles.stepper} aria-label='Checkout progress'>
-        {steps.map((step, index) => (
-          <Fragment key={step.number}>
-            <NavLink
-              to={step.to}
-              end={index === 0}
-              className={({ isActive }) =>
-                `${styles.step} ${isActive ? styles.active : ''}`
-              }
-            >
-              <span className={styles.stepNumber}>{step.number}</span>
+        {checkoutSteps.map((step, index) => {
+          const isCompleted = step.number <= cartStep;
+          const content = (
+            <>
+              <span className={styles.stepNumber}>
+                {isCompleted ? <FiCheck aria-hidden='true' /> : step.number}
+              </span>
               <span className={styles.stepLabel}>{step.label}</span>
-            </NavLink>
+            </>
+          );
 
-            {index !== steps.length - 1 && (
-              <FiMinus className={styles.separator} aria-hidden='true' />
-            )}
-          </Fragment>
-        ))}
+          return (
+            <Fragment key={step.number}>
+              {isStepUnlocked(step.number, cartStep) ? (
+                <NavLink
+                  to={step.to}
+                  end={index === 0}
+                  className={({ isActive }) =>
+                    `${styles.step} ${isActive ? styles.active : ''} ${
+                      isCompleted ? styles.completed : ''
+                    }`
+                  }
+                >
+                  {content}
+                </NavLink>
+              ) : (
+                <span
+                  className={`${styles.step} ${styles.disabled}`}
+                  aria-disabled='true'
+                >
+                  {content}
+                </span>
+              )}
+
+              {index !== checkoutSteps.length - 1 && (
+                <FiMinus className={styles.separator} aria-hidden='true' />
+              )}
+            </Fragment>
+          );
+        })}
       </nav>
     </header>
   );

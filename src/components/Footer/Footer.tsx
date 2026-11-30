@@ -39,6 +39,8 @@ const footerGroups = [
   },
 ];
 
+const currentYear = new Date().getFullYear();
+
 function Footer() {
   return (
     <footer className={styles.footer}>
@@ -95,7 +97,7 @@ function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <p>&copy; {new Date().getFullYear()} Playzone. All rights reserved.</p>
+          <p>&copy; {currentYear} Playzone. All rights reserved.</p>
           <div className={styles.legal}>
             <Link to='/'>Privacy Policy</Link>
             <Link to='/'>Terms of Service</Link>

@@ -1041,6 +1041,12 @@
   font-size: 10px;
 }
 
+.cartButton:disabled {
+  background: var(--neutral-600);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
 /* Responsive */
 
 @media (max-width: 1050px) {

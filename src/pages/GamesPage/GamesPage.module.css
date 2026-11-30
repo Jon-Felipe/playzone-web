@@ -820,6 +820,15 @@
   filter: brightness(1.08);
 }
 
+.addToCart:disabled {
+  background: var(--neutral-600);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
 .secondaryActions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

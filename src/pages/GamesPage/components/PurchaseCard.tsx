@@ -1,5 +1,6 @@
 import {
   FiBookmark,
+  FiCheck,
   FiGift,
   FiShield,
   FiShoppingCart,
@@ -8,6 +9,7 @@ import {
 
 import type { Game, GameEdition } from '../../../types/game';
 import { formatPrice, getDiscount } from '../../../extras/helpers';
+import useCartItem from '../../../hooks/useCartItem';
 import styles from '../GamesPage.module.css';
 
 interface PurchaseCardProps {
@@ -25,6 +27,13 @@ function PurchaseCard({
 }: PurchaseCardProps) {
   const discount = getDiscount(edition);
   const savings = edition.originalPrice - edition.price;
+  const cartItem = useCartItem(game.id);
+  const isEditionInCart = cartItem?.editionId === edition.id;
+  const addLabel = isEditionInCart
+    ? 'In Cart'
+    : cartItem
+      ? 'Switch Edition'
+      : 'Add to Cart';
 
   return (
     <div className={styles.purchaseCard}>
@@ -75,10 +84,15 @@ function PurchaseCard({
         <button
           type="button"
           className={styles.addToCart}
+          disabled={isEditionInCart}
           onClick={() => onAddToCart(edition)}
         >
-          <FiShoppingCart aria-hidden="true" />
-          <span>Add to Cart</span>
+          {isEditionInCart ? (
+            <FiCheck aria-hidden="true" />
+          ) : (
+            <FiShoppingCart aria-hidden="true" />
+          )}
+          <span>{addLabel}</span>
         </button>
 
         <div className={styles.secondaryActions}>

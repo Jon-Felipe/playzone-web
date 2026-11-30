@@ -11,9 +11,7 @@ function getNavLinkClassName({ isActive }: { isActive: boolean }) {
 
 function Header() {
   const user = useAppSelector((state) => state.user);
-  const cartItemCount = useAppSelector((state) =>
-    state.cart.items.reduce((total, item) => total + item.quantity, 0),
-  );
+  const cartItemCount = useAppSelector((state) => state.cart.items.length);
 
   return (
     <header className={styles.header}>

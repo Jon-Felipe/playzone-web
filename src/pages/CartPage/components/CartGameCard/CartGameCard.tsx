@@ -46,9 +46,9 @@ function CartGameCard({ item, game }: CartGameCardProps) {
 
           <div className={styles.price}>
             {discount > 0 && (
-              <del>{formatPrice(edition.originalPrice * item.quantity)}</del>
+              <del>{formatPrice(edition.originalPrice)}</del>
             )}
-            <strong>{formatPrice(item.price * item.quantity)}</strong>
+            <strong>{formatPrice(item.price)}</strong>
           </div>
         </div>
 

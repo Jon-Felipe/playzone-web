@@ -234,6 +234,14 @@
   transform: translateY(-1px);
 }
 
+.buyButton:disabled {
+  background: var(--neutral-600);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .buyButton svg {
   font-size: 12px;
 }

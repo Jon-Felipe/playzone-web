@@ -7,9 +7,7 @@ import { checkoutSteps, isStepUnlocked } from '../../extras/checkoutSteps';
 import styles from './CheckoutHeader.module.css';
 
 function CheckoutHeader() {
-  const itemCount = useAppSelector((state) =>
-    state.cart.items.reduce((total, item) => total + item.quantity, 0),
-  );
+  const itemCount = useAppSelector((state) => state.cart.items.length);
   const cartStep = useAppSelector((state) => state.cart.cartStep);
 
   return (

@@ -7,14 +7,13 @@ const XP_PER_DOLLAR = 10;
 const roundToCents = (value: number) => Math.round(value * 100) / 100;
 
 export function getOrderTotals(items: CartItem[]) {
-  const itemCount = items.reduce((total, item) => total + item.quantity, 0);
   const subtotal = roundToCents(
-    items.reduce((total, item) => total + item.price * item.quantity, 0),
+    items.reduce((total, item) => total + item.price, 0),
   );
   const tax = roundToCents(subtotal * TAX_RATE);
 
   return {
-    itemCount,
+    itemCount: items.length,
     subtotal,
     tax,
     total: roundToCents(subtotal + tax),

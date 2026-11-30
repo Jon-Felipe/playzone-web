@@ -8,7 +8,6 @@ export interface CartItem {
   id: Game['id'];
   title: Game['title'];
   editionId: GameEdition['id'];
-  quantity: number;
   price: GameEdition['price'];
 }
 
@@ -29,18 +28,17 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addItem: (state, action: PayloadAction<CartItem>) => {
-      const existingItem = state.items.find(
-        (item) =>
-          item.id === action.payload.id &&
-          item.editionId === action.payload.editionId,
+      const existingIndex = state.items.findIndex(
+        (item) => item.id === action.payload.id,
       );
 
-      if (existingItem) {
-        existingItem.quantity += action.payload.quantity;
+      if (existingIndex === -1) {
+        state.items.push(action.payload);
         return;
       }
 
-      state.items.push(action.payload);
+      // one copy per game: adding another edition replaces the current one
+      state.items[existingIndex] = action.payload;
     },
     removeItem: (state, action: PayloadAction<CartItemId>) => {
       state.items = state.items.filter(

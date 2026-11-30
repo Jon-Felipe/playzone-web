@@ -9,13 +9,17 @@ import {
   FiClock,
   FiArrowRight,
   FiShoppingCart,
+  FiCheck,
 } from 'react-icons/fi';
 
 // components
 import GameCollection from '../../components/GameCollection/GameCollection';
 
 // extras
+import type { Game } from '../../types/game';
 import { dummyGames } from '../../extras/dummy_data';
+import useAddToCart from '../../hooks/useAddToCart';
+import useCartItem from '../../hooks/useCartItem';
 import styles from './HomePage.module.css';
 
 const publisherSpotlight = {
@@ -27,6 +31,30 @@ const publisherSpotlight = {
 };
 
 const tabs = ['Top Sellers', 'New Releases', 'Upcoming', 'Indie Gems'];
+
+function CartButton({ game }: { game: Game }) {
+  const addToCart = useAddToCart();
+  const isInCart = Boolean(useCartItem(game.id));
+
+  return (
+    <button
+      type='button'
+      className={styles.cartButton}
+      aria-label={
+        isInCart ? `${game.title} is in your cart` : `Add ${game.title} to cart`
+      }
+      disabled={isInCart}
+      onClick={() => addToCart(game)}
+    >
+      {isInCart ? (
+        <FiCheck aria-hidden='true' />
+      ) : (
+        <FiShoppingCart aria-hidden='true' />
+      )}
+      {isInCart ? 'In Cart' : 'Add to Cart'}
+    </button>
+  );
+}
 
 function HomePage() {
   const [featuredGameIndex, setFeaturedGameIndex] = useState<number>(0);
@@ -288,14 +316,7 @@ function HomePage() {
                       ${price.toFixed(2)}
                     </span>
 
-                    <button
-                      type='button'
-                      className={styles.cartButton}
-                      aria-label={`Add ${game.title} to cart`}
-                    >
-                      <FiShoppingCart aria-hidden='true' />
-                      Add to Cart
-                    </button>
+                    <CartButton game={game} />
                   </div>
                 </div>
               </article>

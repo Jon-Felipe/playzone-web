@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import {
   FiCloud,
+  FiCheck,
   FiHeart,
   FiMonitor,
   FiShoppingBag,
@@ -11,6 +12,7 @@ import {
 import type { Game } from '../../types/game';
 import { formatReleaseDate, getGamePricing } from '../../extras/helpers';
 import useAddToCart from '../../hooks/useAddToCart';
+import useCartItem from '../../hooks/useCartItem';
 import styles from './GameCard.module.css';
 
 interface GameCardProps {
@@ -19,6 +21,7 @@ interface GameCardProps {
 
 function GameCard({ game }: GameCardProps) {
   const addToCart = useAddToCart();
+  const isInCart = Boolean(useCartItem(game.id));
   const { price, discount, originalPrice } = getGamePricing(game);
 
   return (
@@ -106,11 +109,20 @@ function GameCard({ game }: GameCardProps) {
           <button
             type='button'
             className={styles.buyButton}
-            aria-label={`Add ${game.title} to cart`}
+            aria-label={
+              isInCart
+                ? `${game.title} is in your cart`
+                : `Add ${game.title} to cart`
+            }
+            disabled={isInCart}
             onClick={() => addToCart(game)}
           >
-            <FiShoppingBag aria-hidden='true' />
-            <span>Add To Cart</span>
+            {isInCart ? (
+              <FiCheck aria-hidden='true' />
+            ) : (
+              <FiShoppingBag aria-hidden='true' />
+            )}
+            <span>{isInCart ? 'In Cart' : 'Add To Cart'}</span>
           </button>
         </div>
       </div>

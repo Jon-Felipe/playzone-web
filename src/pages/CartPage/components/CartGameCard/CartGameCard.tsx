@@ -1,5 +1,7 @@
 import { FiBookmark, FiGift, FiTrash2 } from 'react-icons/fi';
 
+import { useAppDispatch } from '../../../../app/hooks';
+import { removeItem } from '../../../../features/cart/cartSlice';
 import type { CartItem } from '../../../../features/cart/cartSlice';
 import type { Game } from '../../../../types/game';
 import { formatPrice, getDiscount } from '../../../../extras/helpers';
@@ -11,6 +13,7 @@ interface CartGameCardProps {
 }
 
 function CartGameCard({ item, game }: CartGameCardProps) {
+  const dispatch = useAppDispatch();
   const edition =
     game.editions.find((currentEdition) => currentEdition.id === item.editionId) ??
     game.editions[0];
@@ -67,7 +70,15 @@ function CartGameCard({ item, game }: CartGameCardProps) {
               <FiBookmark aria-hidden='true' />
               <span>Move to Wishlist</span>
             </button>
-            <button type='button' className={styles.removeButton}>
+            <button
+              type='button'
+              className={styles.removeButton}
+              onClick={() =>
+                dispatch(
+                  removeItem({ id: item.id, editionId: item.editionId }),
+                )
+              }
+            >
               <FiTrash2 aria-hidden='true' />
               <span>Remove</span>
             </button>

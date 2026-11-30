@@ -48,6 +48,10 @@ const cartSlice = createSlice({
           item.id !== action.payload.id ||
           item.editionId !== action.payload.editionId,
       );
+
+      if (state.items.length === 0) {
+        state.cartStep = 0;
+      }
     },
     clearCart: (state) => {
       state.items = [];

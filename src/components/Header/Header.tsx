@@ -1,5 +1,12 @@
-import { Link, NavLink } from 'react-router';
-import { FiBell, FiBox, FiSearch, FiShoppingBag } from 'react-icons/fi';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router';
+import {
+  FiBell,
+  FiBox,
+  FiChevronDown,
+  FiSearch,
+  FiShoppingBag,
+} from 'react-icons/fi';
 
 // extras
 import styles from './Header.module.css';
@@ -13,6 +20,45 @@ function getNavLinkClassName({ isActive }: { isActive: boolean }) {
 function Header() {
   const user = useAppSelector((state) => state.user);
   const cartItemCount = useAppSelector(selectCartCount);
+  const { pathname } = useLocation();
+  const [isStoreMenuOpen, setIsStoreMenuOpen] = useState(false);
+  const storeMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isStoreMenuOpen) return;
+
+    function handlePointerDown(event: PointerEvent) {
+      if (!storeMenuRef.current?.contains(event.target as Node)) {
+        setIsStoreMenuOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsStoreMenuOpen(false);
+        storeMenuRef.current?.querySelector('button')?.focus();
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isStoreMenuOpen]);
+
+  function getStoreLinkClassName() {
+    const storePaths = ['/store', '/games'];
+    const isStoreActive = storePaths.some(
+      (path) => pathname === path || pathname.startsWith(`${path}/`),
+    );
+
+    return `${styles.navLink} ${styles.storeTrigger} ${
+      isStoreActive ? styles.active : ''
+    }`;
+  }
 
   return (
     <header className={styles.header}>
@@ -27,9 +73,55 @@ function Header() {
         <NavLink to='/' end className={getNavLinkClassName}>
           Discover
         </NavLink>
-        <NavLink to='/store' className={getNavLinkClassName}>
-          Store
-        </NavLink>
+        <div className={styles.storeMenu} ref={storeMenuRef}>
+          <button
+            type='button'
+            className={getStoreLinkClassName()}
+            aria-expanded={isStoreMenuOpen}
+            aria-controls='store-menu'
+            onClick={() => setIsStoreMenuOpen((isOpen) => !isOpen)}
+          >
+            Store
+            <FiChevronDown
+              className={`${styles.storeChevron} ${
+                isStoreMenuOpen ? styles.storeChevronOpen : ''
+              }`}
+              aria-hidden='true'
+            />
+          </button>
+
+          {isStoreMenuOpen && (
+            <div id='store-menu' className={styles.storeDropdown}>
+              <NavLink
+                to='/store'
+                className={({ isActive }) =>
+                  `${styles.dropdownLink} ${isActive ? styles.dropdownLinkActive : ''}`
+                }
+                onClick={() => setIsStoreMenuOpen(false)}
+              >
+                Browse all games
+              </NavLink>
+              <NavLink
+                to='/store/genres'
+                className={({ isActive }) =>
+                  `${styles.dropdownLink} ${isActive ? styles.dropdownLinkActive : ''}`
+                }
+                onClick={() => setIsStoreMenuOpen(false)}
+              >
+                Browse genres
+              </NavLink>
+              <NavLink
+                to='/store/publishers'
+                className={({ isActive }) =>
+                  `${styles.dropdownLink} ${isActive ? styles.dropdownLinkActive : ''}`
+                }
+                onClick={() => setIsStoreMenuOpen(false)}
+              >
+                Browse publishers
+              </NavLink>
+            </div>
+          )}
+        </div>
         <Link to='/' className={styles.navLink}>
           Library
         </Link>

@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { toast } from 'react-toastify';
 import {
   FiCrosshair,
@@ -29,9 +29,33 @@ import { useAppDispatch } from '../../app/hooks';
 import { setUser } from '../../features/user/userSlice';
 import styles from './LoginPage.module.css';
 
+function getSafeReturnTo(returnTo: string | null) {
+  if (
+    !returnTo ||
+    !returnTo.startsWith('/') ||
+    returnTo.startsWith('//') ||
+    returnTo.includes('\\')
+  ) {
+    return '/';
+  }
+
+  try {
+    const baseUrl = new URL('https://playzone.local');
+    const destination = new URL(returnTo, baseUrl);
+
+    if (destination.origin !== baseUrl.origin) return '/';
+
+    return `${destination.pathname}${destination.search}${destination.hash}`;
+  } catch {
+    return '/';
+  }
+}
+
 function LoginPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const returnTo = getSafeReturnTo(searchParams.get('returnTo'));
 
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
@@ -52,7 +76,7 @@ function LoginPage() {
       }),
     );
     toast.success('Successfully logged in!');
-    navigate('/');
+    navigate(returnTo, { replace: true });
   }
 
   return (

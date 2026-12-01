@@ -41,13 +41,30 @@ const proceedRoutes: Record<
   '/cart/review': { label: 'Complete Purchase', to: '/cart/review' },
 };
 
+function getLoginUrl(returnTo: string) {
+  const searchParams = new URLSearchParams();
+  searchParams.set('returnTo', returnTo);
+
+  const encodedParams = Array.from(searchParams.entries())
+    .map(
+      ([key, value]) =>
+        `${encodeURIComponent(key)}=${encodeURIComponent(value)}`,
+    )
+    .join('&');
+
+  return `/login?${encodedParams}`;
+}
+
 function OrderSummary() {
   const dispatch = useAppDispatch();
   const { pathname } = useLocation();
+  const isLoggedIn = useAppSelector((state) => state.user.isLoggedIn);
   const { itemCount, subtotal, tax, total, xp } =
     useAppSelector(selectOrderTotals);
   const action = proceedRoutes[pathname] ?? proceedRoutes['/cart'];
   const isCartEmpty = itemCount === 0;
+  const requiresLogin = !isCartEmpty && !isLoggedIn;
+  const actionLabel = requiresLogin ? 'Sign in to Continue' : action.label;
 
   return (
     <aside className={styles.orderSummary}>
@@ -89,13 +106,13 @@ function OrderSummary() {
         </button>
       ) : (
         <Link
-          to={action.to}
+          to={requiresLogin ? getLoginUrl('/cart/payment') : action.to}
           className={styles.proceedButton}
           onClick={() => {
             if (action.completes) dispatch(completeStep(action.completes));
           }}
         >
-          {action.label}
+          {actionLabel}
           <FiArrowRight aria-hidden='true' />
         </Link>
       )}

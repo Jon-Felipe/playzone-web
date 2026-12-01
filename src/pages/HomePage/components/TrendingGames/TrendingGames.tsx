@@ -1,0 +1,93 @@
+import { useState } from 'react';
+import { Link } from 'react-router';
+
+import AddToCartButton from '../../../../components/AddToCartButton/AddToCartButton';
+import { dummyGames } from '../../../../extras/dummy_data';
+import { formatPrice, getGamePricing } from '../../../../extras/helpers';
+import styles from './TrendingGames.module.css';
+
+const tabs = ['Top Sellers', 'New Releases', 'Upcoming', 'Indie Gems'];
+const badges = ['Top Rated', 'Trending', 'Popular', 'Featured'];
+
+function TrendingGames() {
+  const [activeTabIndex, setActiveTabIndex] = useState(0);
+  const trendingGames = dummyGames.slice(0, 4);
+
+  return (
+    <section className={styles.trendingSection}>
+      <div className={styles.trendingHeader}>
+        <div>
+          <span className={styles.trendingEyebrow}>CURATED STREAMS</span>
+          <h2 className={styles.trendingTitle}>
+            Recently Released &amp; Trending
+          </h2>
+        </div>
+
+        <div className={styles.tabs}>
+          {tabs.map((tab, index) => (
+            <button
+              type='button'
+              key={tab}
+              className={`${styles.tab} ${
+                index === activeTabIndex ? styles.activeTab : ''
+              }`}
+              aria-pressed={index === activeTabIndex}
+              onClick={() => setActiveTabIndex(index)}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.trendingGrid}>
+        {trendingGames.map((game, index) => {
+          const { price } = getGamePricing(game);
+
+          return (
+            <article className={styles.trendingCard} key={game.id}>
+              <Link
+                to={`/games/${game.id}`}
+                className={styles.trendingImageLink}
+              >
+                <div className={styles.imageWrapper}>
+                  <img
+                    src={game.coverImage}
+                    alt={game.title}
+                    className={styles.trendingImage}
+                  />
+                  <div className={styles.trendingImageOverlay} />
+                  <span className={styles.imageBadge}>{badges[index]}</span>
+                </div>
+              </Link>
+
+              <div className={styles.trendingGameInfo}>
+                <Link to={`/games/${game.id}`} className={styles.gameName}>
+                  {game.title}
+                </Link>
+                <p className={styles.developer}>
+                  {game.developer} • {game.genres.slice(0, 2).join(' • ')}
+                </p>
+                <div className={styles.tags}>
+                  {game.genres.slice(0, 2).map((genre) => (
+                    <span className={styles.tag} key={genre}>
+                      {genre}
+                    </span>
+                  ))}
+                </div>
+                <div className={styles.cardBottom}>
+                  <span className={styles.trendingPrice}>
+                    {formatPrice(price)}
+                  </span>
+                  <AddToCartButton game={game} className={styles.cartButton} />
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export default TrendingGames;

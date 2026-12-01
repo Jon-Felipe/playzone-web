@@ -1,0 +1,150 @@
+.panel {
+  min-width: 0;
+  padding: var(--spacing-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.panelHeader h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.panelSubtitle {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.viewLink {
+  color: var(--primary-light);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.achievementList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.achievementItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background: var(--surface-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.achievementItem:hover {
+  border-color: var(--border-subtle);
+  background: var(--surface-hover);
+}
+
+.achievementIcon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--surface-hover);
+  font-size: var(--text-lg);
+}
+
+.achievementDetails {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.achievementDetails strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.achievementDetails span {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rarity {
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.purple {
+  color: var(--primary-light);
+}
+
+.achievementIcon.purple {
+  background: color-mix(in srgb, var(--primary) 17%, transparent);
+}
+
+.green {
+  color: var(--tertiary);
+}
+
+.achievementIcon.green {
+  background: color-mix(in srgb, var(--tertiary) 15%, transparent);
+}
+
+.blue {
+  color: var(--secondary);
+}
+
+.achievementIcon.blue {
+  background: color-mix(in srgb, var(--secondary) 17%, transparent);
+}
+
+@media (max-width: 550px) {
+  .panel {
+    padding: var(--spacing-md);
+  }
+
+  .achievementItem {
+    gap: var(--spacing-sm);
+  }
+
+  .achievementIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rarity {
+    display: none;
+  }
+}

@@ -1,0 +1,126 @@
+.profileNav {
+  margin-top: var(--spacing-lg);
+  min-height: 54px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.navItems {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 17px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.navItem:hover {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.navItem svg {
+  font-size: 14px;
+}
+
+.navItem.active {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.navCount {
+  background: var(--neutral-600);
+  color: var(--text-secondary);
+  padding: 4px 7px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.navOnline {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: var(--radius-full);
+  background: var(--tertiary);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tertiary) 40%, transparent);
+}
+
+.publicView {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+  padding-right: 5px;
+}
+
+.viewButton {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.viewButton:hover {
+  color: var(--white);
+  filter: brightness(1.08);
+}
+
+@media (max-width: 1100px) {
+  .navItem {
+    padding: 10px;
+    gap: 7px;
+  }
+}
+
+@media (max-width: 750px) {
+  .profileNav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navItems {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .navItem {
+    font-size: 12px;
+  }
+
+  .publicView {
+    align-self: flex-end;
+  }
+}

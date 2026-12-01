@@ -1,23 +1,19 @@
-import type { CartItem } from '../features/cart/cartSlice';
 import type { Game, GameEdition } from '../types/game';
 
 const TAX_RATE = 0.08;
 const XP_PER_DOLLAR = 10;
 
-const roundToCents = (value: number) => Math.round(value * 100) / 100;
-
-export function getOrderTotals(items: CartItem[]) {
-  const subtotal = roundToCents(
-    items.reduce((total, item) => total + item.price, 0),
-  );
-  const tax = roundToCents(subtotal * TAX_RATE);
+// all prices are integer cents
+export function getOrderTotals(lines: { edition: GameEdition }[]) {
+  const subtotal = lines.reduce((total, line) => total + line.edition.price, 0);
+  const tax = Math.round(subtotal * TAX_RATE);
 
   return {
-    itemCount: items.length,
+    itemCount: lines.length,
     subtotal,
     tax,
-    total: roundToCents(subtotal + tax),
-    xp: Math.floor(subtotal * XP_PER_DOLLAR),
+    total: subtotal + tax,
+    xp: Math.floor((subtotal / 100) * XP_PER_DOLLAR),
   };
 }
 
@@ -27,18 +23,21 @@ const releaseDateFormatter = new Intl.DateTimeFormat('en', {
   timeZone: 'UTC',
 });
 
-export function getGamePricing(game: Game) {
-  const standardEdition = game.editions.find(
-    (edition) => edition.id === 'standard',
+export function getDefaultEdition(game: Game) {
+  return (
+    game.editions.find((edition) => edition.id === 'standard') ??
+    game.editions[0]
   );
+}
 
-  const price = standardEdition?.price ?? 0;
+export function getGamePricing(game: Game) {
+  const edition = getDefaultEdition(game);
+  const price = edition?.price ?? 0;
 
   return {
-    editionId: standardEdition?.id ?? 'standard',
     price,
-    discount: standardEdition?.discountPercentage ?? 0,
-    originalPrice: standardEdition?.originalPrice ?? price,
+    discount: edition?.discountPercentage ?? 0,
+    originalPrice: edition?.originalPrice ?? price,
   };
 }
 
@@ -55,11 +54,11 @@ export function formatDate(date: string) {
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
-export function formatPrice(price: number) {
+export function formatPrice(cents: number) {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
-  }).format(price);
+  }).format(cents / 100);
 }
 
 export function getDiscount(edition: GameEdition) {

@@ -48,12 +48,14 @@ export interface GameEdition {
   id: GameEditionType;
   name: string;
   description: string;
+  // integer cents
   price: number;
   originalPrice: number;
   includedContent: string[];
   discountPercentage: number;
 }
 
+// all amounts are integer cents
 export interface Pricing {
   subtotal: number;
   discount: number;

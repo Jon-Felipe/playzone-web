@@ -3,20 +3,18 @@ import { FiBookmark, FiGift, FiTrash2 } from 'react-icons/fi';
 import { useAppDispatch } from '../../../../app/hooks';
 import { removeItem } from '../../../../features/cart/cartSlice';
 import type { CartItem } from '../../../../features/cart/cartSlice';
-import type { Game } from '../../../../types/game';
+import type { Game, GameEdition } from '../../../../types/game';
 import { formatPrice, getDiscount } from '../../../../extras/helpers';
 import styles from './CartGameCard.module.css';
 
 interface CartGameCardProps {
   item: CartItem;
   game: Game;
+  edition: GameEdition;
 }
 
-function CartGameCard({ item, game }: CartGameCardProps) {
+function CartGameCard({ item, game, edition }: CartGameCardProps) {
   const dispatch = useAppDispatch();
-  const edition =
-    game.editions.find((currentEdition) => currentEdition.id === item.editionId) ??
-    game.editions[0];
   const discount = getDiscount(edition);
 
   return (
@@ -48,7 +46,7 @@ function CartGameCard({ item, game }: CartGameCardProps) {
             {discount > 0 && (
               <del>{formatPrice(edition.originalPrice)}</del>
             )}
-            <strong>{formatPrice(item.price)}</strong>
+            <strong>{formatPrice(edition.price)}</strong>
           </div>
         </div>
 

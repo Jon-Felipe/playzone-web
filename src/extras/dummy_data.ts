@@ -156,7 +156,7 @@ export const dummyGames: Game[] = [
         type: 'image',
       },
     ],
-    editions: editions(59.99, 89.99, ['Phantom Protocol expansion', 'Digital art book']),
+    editions: editions(5999, 8999, ['Phantom Protocol expansion', 'Digital art book']),
     features: commonFeatures,
     languages,
     contentRating: matureRating,
@@ -191,7 +191,7 @@ export const dummyGames: Game[] = [
         type: 'image',
       },
     ],
-    editions: editions(69.99, 99.99, ['Sunken Kingdom expansion', 'Elysian armor set']),
+    editions: editions(6999, 9999, ['Sunken Kingdom expansion', 'Elysian armor set']),
     features: commonFeatures,
     languages,
     contentRating: matureRating,
@@ -226,7 +226,7 @@ export const dummyGames: Game[] = [
         type: 'image',
       },
     ],
-    editions: editions(49.99, 74.99, ['Outer Rim mission pack', 'Founders cosmetic bundle']),
+    editions: editions(4999, 7499, ['Outer Rim mission pack', 'Founders cosmetic bundle']),
     features: commonFeatures,
     languages,
     contentRating: {
@@ -267,7 +267,7 @@ export const dummyGames: Game[] = [
         type: 'image',
       },
     ],
-    editions: editions(54.99, 79.99, ['Dark Below expansion', 'Survival equipment pack']),
+    editions: editions(5499, 7999, ['Dark Below expansion', 'Survival equipment pack']),
     features: commonFeatures,
     languages,
     contentRating: matureRating,
@@ -302,7 +302,7 @@ export const dummyGames: Game[] = [
         type: 'image',
       },
     ],
-    editions: editions(59.99, 84.99, ['Midnight Run expansion', 'Five exclusive vehicles']),
+    editions: editions(5999, 8499, ['Midnight Run expansion', 'Five exclusive vehicles']),
     features: commonFeatures,
     languages,
     contentRating: {
@@ -343,7 +343,7 @@ export const dummyGames: Game[] = [
         type: 'image',
       },
     ],
-    editions: editions(64.99, 94.99, ['Black Site campaign', 'Covert operative gear']),
+    editions: editions(6499, 9499, ['Black Site campaign', 'Covert operative gear']),
     features: commonFeatures,
     languages,
     contentRating: matureRating,
@@ -351,5 +351,3 @@ export const dummyGames: Game[] = [
   },
 ];
 
-export const games = dummyGames;
-export default dummyGames;

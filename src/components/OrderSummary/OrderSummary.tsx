@@ -9,8 +9,9 @@ import {
 import { FaApplePay, FaCcVisa, FaCcMastercard, FaPaypal } from 'react-icons/fa';
 
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
+import { selectOrderTotals } from '../../features/cart/cartSelectors';
 import { completeStep } from '../../features/cart/cartSlice';
-import { formatPrice, getOrderTotals } from '../../extras/helpers';
+import { formatPrice } from '../../extras/helpers';
 import styles from './OrderSummary.module.css';
 
 const benefits = [
@@ -43,10 +44,10 @@ const proceedRoutes: Record<
 function OrderSummary() {
   const dispatch = useAppDispatch();
   const { pathname } = useLocation();
-  const items = useAppSelector((state) => state.cart.items);
-  const { itemCount, subtotal, tax, total, xp } = getOrderTotals(items);
+  const { itemCount, subtotal, tax, total, xp } =
+    useAppSelector(selectOrderTotals);
   const action = proceedRoutes[pathname] ?? proceedRoutes['/cart'];
-  const isCartEmpty = items.length === 0;
+  const isCartEmpty = itemCount === 0;
 
   return (
     <aside className={styles.orderSummary}>

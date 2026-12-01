@@ -8,18 +8,15 @@ import {
   FiThumbsUp,
   FiClock,
   FiArrowRight,
-  FiShoppingCart,
-  FiCheck,
 } from 'react-icons/fi';
 
 // components
 import GameCollection from '../../components/GameCollection/GameCollection';
+import AddToCartButton from '../../components/AddToCartButton/AddToCartButton';
 
 // extras
-import type { Game } from '../../types/game';
 import { dummyGames } from '../../extras/dummy_data';
-import useAddToCart from '../../hooks/useAddToCart';
-import useCartItem from '../../hooks/useCartItem';
+import { formatPrice, getGamePricing } from '../../extras/helpers';
 import styles from './HomePage.module.css';
 
 const publisherSpotlight = {
@@ -31,30 +28,6 @@ const publisherSpotlight = {
 };
 
 const tabs = ['Top Sellers', 'New Releases', 'Upcoming', 'Indie Gems'];
-
-function CartButton({ game }: { game: Game }) {
-  const addToCart = useAddToCart();
-  const isInCart = Boolean(useCartItem(game.id));
-
-  return (
-    <button
-      type='button'
-      className={styles.cartButton}
-      aria-label={
-        isInCart ? `${game.title} is in your cart` : `Add ${game.title} to cart`
-      }
-      disabled={isInCart}
-      onClick={() => addToCart(game)}
-    >
-      {isInCart ? (
-        <FiCheck aria-hidden='true' />
-      ) : (
-        <FiShoppingCart aria-hidden='true' />
-      )}
-      {isInCart ? 'In Cart' : 'Add to Cart'}
-    </button>
-  );
-}
 
 function HomePage() {
   const [featuredGameIndex, setFeaturedGameIndex] = useState<number>(0);
@@ -108,7 +81,7 @@ function HomePage() {
               <div className={styles.actions}>
                 <div className={styles.priceBox}>
                   <span className={styles.price}>
-                    ${edition.price.toFixed(2)}
+                    {formatPrice(edition.price)}
                   </span>
                 </div>
 
@@ -178,7 +151,7 @@ function HomePage() {
                       </span>
 
                       <span className={styles.highlightPrice}>
-                        ${gameEdition.price.toFixed(2)}
+                        {formatPrice(gameEdition.price)}
                       </span>
                     </div>
                   </div>
@@ -267,11 +240,7 @@ function HomePage() {
 
         <div className={styles.trendingGrid}>
           {popularGames.map((game, index) => {
-            const edition = game.editions.find(
-              (item) => item.id === 'standard',
-            );
-
-            const price = edition?.price ?? 0;
+            const { price } = getGamePricing(game);
 
             return (
               <article className={styles.trendingCard} key={game.id}>
@@ -313,10 +282,10 @@ function HomePage() {
 
                   <div className={styles.cardBottom}>
                     <span className={styles.trendingPrice}>
-                      ${price.toFixed(2)}
+                      {formatPrice(price)}
                     </span>
 
-                    <CartButton game={game} />
+                    <AddToCartButton game={game} className={styles.cartButton} />
                   </div>
                 </div>
               </article>

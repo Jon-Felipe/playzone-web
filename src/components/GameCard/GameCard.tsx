@@ -1,18 +1,21 @@
 import { Link } from 'react-router';
 import {
   FiCloud,
-  FiCheck,
   FiHeart,
   FiMonitor,
-  FiShoppingBag,
   FiThumbsUp,
 } from 'react-icons/fi';
 
+// components
+import AddToCartButton from '../AddToCartButton/AddToCartButton';
+
 // extras
 import type { Game } from '../../types/game';
-import { formatReleaseDate, getGamePricing } from '../../extras/helpers';
-import useAddToCart from '../../hooks/useAddToCart';
-import useCartItem from '../../hooks/useCartItem';
+import {
+  formatPrice,
+  formatReleaseDate,
+  getGamePricing,
+} from '../../extras/helpers';
 import styles from './GameCard.module.css';
 
 interface GameCardProps {
@@ -20,8 +23,6 @@ interface GameCardProps {
 }
 
 function GameCard({ game }: GameCardProps) {
-  const addToCart = useAddToCart();
-  const isInCart = Boolean(useCartItem(game.id));
   const { price, discount, originalPrice } = getGamePricing(game);
 
   return (
@@ -98,32 +99,15 @@ function GameCard({ game }: GameCardProps) {
             <div className={styles.priceContainer}>
               {discount > 0 && (
                 <span className={styles.originalPrice}>
-                  ${originalPrice.toFixed(2)}
+                  {formatPrice(originalPrice)}
                 </span>
               )}
 
-              <span className={styles.cardPrice}>${price.toFixed(2)}</span>
+              <span className={styles.cardPrice}>{formatPrice(price)}</span>
             </div>
           </div>
 
-          <button
-            type='button'
-            className={styles.buyButton}
-            aria-label={
-              isInCart
-                ? `${game.title} is in your cart`
-                : `Add ${game.title} to cart`
-            }
-            disabled={isInCart}
-            onClick={() => addToCart(game)}
-          >
-            {isInCart ? (
-              <FiCheck aria-hidden='true' />
-            ) : (
-              <FiShoppingBag aria-hidden='true' />
-            )}
-            <span>{isInCart ? 'In Cart' : 'Add To Cart'}</span>
-          </button>
+          <AddToCartButton game={game} className={styles.buyButton} />
         </div>
       </div>
     </article>

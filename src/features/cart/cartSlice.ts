@@ -6,12 +6,10 @@ import type { Game, GameEdition } from '../../types/game';
 
 export interface CartItem {
   id: Game['id'];
-  title: Game['title'];
   editionId: GameEdition['id'];
-  price: GameEdition['price'];
 }
 
-type CartItemId = Pick<CartItem, 'id' | 'editionId'>;
+type CartItemId = CartItem;
 
 interface CartState {
   items: CartItem[];

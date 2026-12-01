@@ -10,7 +10,8 @@ import PurchaseCard from './components/PurchaseCard';
 import SystemRequirements from './components/SystemRequirements';
 
 // extras
-import { games } from '../../extras/dummy_data';
+import { dummyGames } from '../../extras/dummy_data';
+import { getDefaultEdition } from '../../extras/helpers';
 import useAddToCart from '../../hooks/useAddToCart';
 import type { Game, GameEdition } from '../../types/game';
 import styles from './GamesPage.module.css';
@@ -20,10 +21,9 @@ interface GamePageContentProps {
 }
 
 function GamePageContent({ game }: GamePageContentProps) {
-  const defaultEdition =
-    game.editions.find((edition) => edition.id === 'standard') ??
-    game.editions[0];
-  const [edition, setEdition] = useState<GameEdition>(defaultEdition);
+  const [edition, setEdition] = useState<GameEdition>(() =>
+    getDefaultEdition(game),
+  );
   const addToCart = useAddToCart();
 
   return (
@@ -63,7 +63,7 @@ function GamePageContent({ game }: GamePageContentProps) {
 
 function GamesPage() {
   const { id } = useParams();
-  const game = games.find((item) => item.id === id);
+  const game = dummyGames.find((item) => item.id === id);
 
   if (!game) {
     return (

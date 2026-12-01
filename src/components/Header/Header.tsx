@@ -4,6 +4,7 @@ import { FiBell, FiBox, FiSearch, FiShoppingBag } from 'react-icons/fi';
 // extras
 import styles from './Header.module.css';
 import { useAppSelector } from '../../app/hooks';
+import { selectCartCount } from '../../features/cart/cartSelectors';
 
 function getNavLinkClassName({ isActive }: { isActive: boolean }) {
   return `${styles.navLink} ${isActive ? styles.active : ''}`;
@@ -11,7 +12,7 @@ function getNavLinkClassName({ isActive }: { isActive: boolean }) {
 
 function Header() {
   const user = useAppSelector((state) => state.user);
-  const cartItemCount = useAppSelector((state) => state.cart.items.length);
+  const cartItemCount = useAppSelector(selectCartCount);
 
   return (
     <header className={styles.header}>

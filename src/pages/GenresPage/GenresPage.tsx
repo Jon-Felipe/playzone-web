@@ -29,6 +29,10 @@ function getGenreTitleCount(genre: GameGenre) {
 }
 
 function GenresPage() {
+  const activeGenres = gameGenres.filter((genre) =>
+    dummyGames.some((game) => game.genreIds.includes(genre.id)),
+  );
+
   return (
     <main className={styles.page}>
       <header className={styles.pageHeader}>
@@ -41,12 +45,14 @@ function GenresPage() {
               pulse-pounding competition.
             </p>
           </div>
-          <span className={styles.genreCount}>{gameGenres.length} genres</span>
+          <span className={styles.genreCount}>
+            {activeGenres.length} genres
+          </span>
         </div>
       </header>
 
       <section className={styles.genreGrid} aria-label='Game genres'>
-        {gameGenres.map((genre) => {
+        {activeGenres.map((genre) => {
           const GenreIcon = genreIcons[genre.icon];
           const titleCount = getGenreTitleCount(genre);
 

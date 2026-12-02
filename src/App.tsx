@@ -10,6 +10,8 @@ import LoginPage from './pages/LoginPage/LoginPage';
 import RegisterPage from './pages/RegisterPage/RegisterPage';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
 import GamesPage from './pages/GamesPage/GamesPage';
+import GenresPage from './pages/GenresPage/GenresPage';
+import PublisherPage from './pages/PublishersPage/PublisherPage';
 
 // components
 import SiteLayout from './components/Layouts/SiteLayout';
@@ -22,6 +24,8 @@ function App() {
         <Route path='/' element={<SiteLayout />}>
           <Route index element={<HomePage />} />
           <Route path='store' element={<StorePage />} />
+          <Route path='store/genres' element={<GenresPage />} />
+          <Route path='store/publishers' element={<PublisherPage />} />
           <Route path='login' element={<LoginPage />} />
           <Route path='register' element={<RegisterPage />} />
           <Route path='profile' element={<ProfilePage />} />

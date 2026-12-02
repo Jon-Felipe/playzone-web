@@ -1,0 +1,215 @@
+.page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 48px var(--spacing-2xl) 72px;
+}
+
+.pageHeader {
+  margin-bottom: var(--spacing-xl);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--primary-light);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.headingRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+}
+
+.headingRow h1 {
+  margin-bottom: 10px;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.headingRow p {
+  max-width: 680px;
+}
+
+.genreCount {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.genreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.genreCard {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.genreCard:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--genre-accent) 65%, var(--border));
+  box-shadow: var(--shadow-md);
+}
+
+.imageWrapper {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--neutral-700);
+}
+
+.genreImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.genreCard:hover .genreImage {
+  transform: scale(1.05);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 12, 16, 0.08) 0%,
+    rgba(11, 12, 16, 0.16) 45%,
+    rgba(11, 12, 16, 0.82) 100%
+  );
+}
+
+.titleCount {
+  position: absolute;
+  top: var(--spacing-md);
+  left: var(--spacing-md);
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--white) 15%, transparent);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--neutral-900) 76%, transparent);
+  color: var(--white);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+.cardContent {
+  padding: var(--spacing-lg);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-bottom: 10px;
+}
+
+.titleRow h2 {
+  font-size: var(--text-xl);
+}
+
+.genreIcon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--genre-accent) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--genre-accent) 15%, transparent);
+  color: var(--genre-accent);
+}
+
+.genreIcon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.description {
+  display: -webkit-box;
+  min-height: 48px;
+  overflow: hidden;
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.browseButton {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.browseButton:hover {
+  border-color: var(--genre-accent);
+  background: color-mix(in srgb, var(--genre-accent) 14%, var(--surface-hover));
+}
+
+.browseButton svg {
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.browseButton:hover svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 1100px) {
+  .genreGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: var(--spacing-xl) var(--spacing-md) 48px;
+  }
+
+  .headingRow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .genreGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .cardContent {
+    padding: var(--spacing-md);
+  }
+}

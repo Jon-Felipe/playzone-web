@@ -3,14 +3,16 @@ export type GameGenreId =
   | 'adventure'
   | 'racing'
   | 'shooter'
-  | 'simulation';
+  | 'simulation'
+  | 'strategy';
 
 export interface GameGenre {
   id: GameGenreId;
   slug: GameGenreId;
   name: string;
   description: string;
-  image?: string;
+  image: string;
+  icon: 'swords' | 'compass' | 'flag' | 'target' | 'simulation' | 'grid';
   accentColor?: string;
 }
 

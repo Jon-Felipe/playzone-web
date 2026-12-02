@@ -6,6 +6,8 @@ Playzone is a responsive digital game storefront and cloud-gaming interface buil
 
 - Featured-game discovery experience with selectable spotlight highlights
 - Store catalog with filtering controls, sorting, and grid/list views
+- Genre and publisher discovery pages
+- Store dropdown navigation for catalog, genres, and publishers
 - Reusable game cards with pricing, genres, ratings, editions, and cart actions
 - Shopping cart managed with Redux Toolkit
 - Multi-step checkout experience with cart, payment, and review routes
@@ -77,6 +79,9 @@ npm run lint
 | --- | --- |
 | `/` | Discover page with featured and trending games |
 | `/store` | Filterable game catalog |
+| `/store/genres` | Genre discovery page |
+| `/store/publishers` | Publisher discovery page |
+| `/games/:id` | Game detail page |
 | `/login` | Demo sign-in experience |
 | `/register` | Account creation experience |
 | `/profile` | Player profile route; currently under development |
@@ -93,7 +98,7 @@ src/
 ├── app/                 # Redux hooks and store configuration
 ├── assets/              # Bundled visual assets
 ├── components/          # Reusable UI, layouts, cards, and filters
-├── extras/              # Demo game data and helper functions
+├── extras/              # Demo game data, genres, publishers, and helpers
 ├── features/            # Redux slices for cart and user state
 ├── hooks/               # Reusable application hooks
 ├── pages/               # Route-level screens
@@ -114,7 +119,9 @@ State is held in memory and resets when the page is refreshed.
 
 ### Demo content
 
-Sample game content is defined in `src/extras/dummy_data.ts`. It includes titles, descriptions, publishers, genres, ratings, editions, gallery assets, languages, and system requirements.
+Sample game content is defined in `src/extras/dummy_data.ts`. It includes titles, descriptions, publisher IDs, genre IDs, ratings, editions, gallery assets, languages, and system requirements.
+
+Genre metadata is defined in `src/extras/genres.ts`, and publisher metadata is defined in `src/extras/publishers.ts`. Games reference stable genre and publisher IDs, while their slugs are used for public category URLs.
 
 Game artwork is currently loaded from external image URLs, so an internet connection is required to display those images.
 
@@ -138,14 +145,17 @@ Global tokens for colors, typography, spacing, radii, shadows, and transitions a
 - Login accepts demo input but does not validate credentials
 - Checkout does not process real payments
 - Store filters and several secondary navigation controls are presentation-focused
+-Genre and publisher detail routes are pending implementation
+-Store and game detail data are still sourced from demo files
 - Redux state is not persisted
 - The profile screen is currently a placeholder
-- Some links and product detail routes are awaiting implementation
+- Some secondary links are awaiting implementation
 
 ## Roadmap
 
 - Build the full player profile and overview experience
-- Add game detail pages
+-Complete genre and publisher detail pages
+-Use stable catalog slugs consistently for public routes
 - Connect the catalog, authentication, wishlist, and orders to an API
 - Persist cart and authenticated user state
 - Implement functional catalog filtering and search

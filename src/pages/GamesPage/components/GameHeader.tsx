@@ -2,6 +2,7 @@ import { FiMonitor, FiPlus, FiThumbsUp } from 'react-icons/fi';
 
 import type { Game } from '../../../types/game';
 import { getGameGenres, getGameLabels } from '../../../extras/genres';
+import { getGamePublisher } from '../../../extras/publishers';
 import { formatDate } from '../../../extras/helpers';
 import styles from '../GamesPage.module.css';
 
@@ -12,6 +13,7 @@ interface GameHeaderProps {
 function GameHeader({ game }: GameHeaderProps) {
   const genres = getGameGenres(game);
   const labels = getGameLabels(game);
+  const publisher = getGamePublisher(game);
 
   return (
     <header className={styles.gameHeader}>
@@ -56,7 +58,7 @@ function GameHeader({ game }: GameHeaderProps) {
         </div>
         <div>
           <span className={styles.muted}>Publisher:</span>
-          <strong>{game.publisher}</strong>
+          <strong>{publisher.name}</strong>
         </div>
         <div>
           <span className={styles.muted}>Release Date:</span>

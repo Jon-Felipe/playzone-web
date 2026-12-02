@@ -16,6 +16,27 @@ export interface GameGenre {
   accentColor?: string;
 }
 
+export type PublisherId =
+  | 'nova-forge'
+  | 'northstar-games'
+  | 'vela-interactive'
+  | 'black-ridge-publishing'
+  | 'turbo-works'
+  | 'emberline-studios';
+
+export interface Publisher {
+  id: PublisherId;
+  slug: PublisherId;
+  name: string;
+  description: string;
+  image: string;
+  location: string;
+  tags: string[];
+  accentColor?: string;
+  foundedYear?: number;
+  website?: string;
+}
+
 export type GameEditionType = 'standard' | 'ultimate';
 
 export interface Game {
@@ -23,7 +44,7 @@ export interface Game {
   title: string;
   subtitle?: string;
   developer: string;
-  publisher: string;
+  publisherId: PublisherId;
   releaseDate: string;
   enhancedYear?: number;
   genreIds: GameGenreId[];

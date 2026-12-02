@@ -5,6 +5,7 @@ import { removeItem } from '../../../../features/cart/cartSlice';
 import type { CartItem } from '../../../../features/cart/cartSlice';
 import type { Game, GameEdition } from '../../../../types/game';
 import { formatPrice, getDiscount } from '../../../../extras/helpers';
+import { getGameLabels } from '../../../../extras/genres';
 import styles from './CartGameCard.module.css';
 
 interface CartGameCardProps {
@@ -16,6 +17,7 @@ interface CartGameCardProps {
 function CartGameCard({ item, game, edition }: CartGameCardProps) {
   const dispatch = useAppDispatch();
   const discount = getDiscount(edition);
+  const labels = getGameLabels(game);
 
   return (
     <article className={styles.cartGameCard}>
@@ -51,8 +53,8 @@ function CartGameCard({ item, game, edition }: CartGameCardProps) {
         </div>
 
         <div className={styles.gameTags}>
-          {game.genres.slice(0, 3).map((genre) => (
-            <span key={genre}>{genre}</span>
+          {labels.slice(0, 3).map((label) => (
+            <span key={label}>{label}</span>
           ))}
         </div>
 

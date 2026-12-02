@@ -1,11 +1,18 @@
-export type GameGenre =
-  | 'Open World'
-  | 'Cyberpunk'
-  | 'Story Rich'
-  | 'Sci-Fi'
-  | 'First-Person'
-  | 'Ray Tracing'
-  | 'Action RPG';
+export type GameGenreId =
+  | 'action-rpg'
+  | 'adventure'
+  | 'racing'
+  | 'shooter'
+  | 'simulation';
+
+export interface GameGenre {
+  id: GameGenreId;
+  slug: GameGenreId;
+  name: string;
+  description: string;
+  image?: string;
+  accentColor?: string;
+}
 
 export type GameEditionType = 'standard' | 'ultimate';
 
@@ -17,7 +24,8 @@ export interface Game {
   publisher: string;
   releaseDate: string;
   enhancedYear?: number;
-  genres: GameGenre[];
+  genreIds: GameGenreId[];
+  tags: string[];
   rating: ReviewRating;
   reviewCount: number;
   reviewScore: number;

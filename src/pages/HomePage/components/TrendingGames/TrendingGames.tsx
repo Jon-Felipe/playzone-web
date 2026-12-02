@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import AddToCartButton from '../../../../components/AddToCartButton/AddToCartButton';
 import { dummyGames } from '../../../../extras/dummy_data';
+import { getGameLabels } from '../../../../extras/genres';
 import { formatPrice, getGamePricing } from '../../../../extras/helpers';
 import styles from './TrendingGames.module.css';
 
@@ -43,6 +44,7 @@ function TrendingGames() {
       <div className={styles.trendingGrid}>
         {trendingGames.map((game, index) => {
           const { price } = getGamePricing(game);
+          const labels = getGameLabels(game);
 
           return (
             <article className={styles.trendingCard} key={game.id}>
@@ -66,12 +68,12 @@ function TrendingGames() {
                   {game.title}
                 </Link>
                 <p className={styles.developer}>
-                  {game.developer} • {game.genres.slice(0, 2).join(' • ')}
+                  {game.developer} • {labels.slice(0, 2).join(' • ')}
                 </p>
                 <div className={styles.tags}>
-                  {game.genres.slice(0, 2).map((genre) => (
-                    <span className={styles.tag} key={genre}>
-                      {genre}
+                  {labels.slice(0, 2).map((label) => (
+                    <span className={styles.tag} key={label}>
+                      {label}
                     </span>
                   ))}
                 </div>

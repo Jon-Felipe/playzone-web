@@ -1,6 +1,7 @@
 import { FiMonitor, FiPlus, FiThumbsUp } from 'react-icons/fi';
 
 import type { Game } from '../../../types/game';
+import { getGameGenres, getGameLabels } from '../../../extras/genres';
 import { formatDate } from '../../../extras/helpers';
 import styles from '../GamesPage.module.css';
 
@@ -9,6 +10,9 @@ interface GameHeaderProps {
 }
 
 function GameHeader({ game }: GameHeaderProps) {
+  const genres = getGameGenres(game);
+  const labels = getGameLabels(game);
+
   return (
     <header className={styles.gameHeader}>
       <div className={styles.breadcrumbs}>
@@ -19,7 +23,7 @@ function GameHeader({ game }: GameHeaderProps) {
         <span>/</span>
         <span>Games</span>
         <span>/</span>
-        <span>{game.genres[0]}</span>
+        <span>{genres[0].name}</span>
         <span>/</span>
         <strong>{game.title}</strong>
       </div>
@@ -74,9 +78,9 @@ function GameHeader({ game }: GameHeaderProps) {
       </div>
 
       <div className={styles.tags}>
-        {game.genres.map((genre) => (
-          <span className={styles.tag} key={genre}>
-            {genre}
+        {labels.map((label) => (
+          <span className={styles.tag} key={label}>
+            {label}
           </span>
         ))}
         <span className={styles.addTag} aria-hidden="true">

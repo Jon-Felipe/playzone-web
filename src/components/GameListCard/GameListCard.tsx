@@ -16,6 +16,7 @@ import {
   formatReleaseDate,
   getGamePricing,
 } from '../../extras/helpers';
+import { getGameLabels } from '../../extras/genres';
 import styles from './GameListCard.module.css';
 
 interface GameListCardProps {
@@ -24,6 +25,7 @@ interface GameListCardProps {
 
 function GameListCard({ game }: GameListCardProps) {
   const { price, discount, originalPrice } = getGamePricing(game);
+  const labels = getGameLabels(game);
 
   return (
     <article className={styles.gameListCard}>
@@ -64,9 +66,9 @@ function GameListCard({ game }: GameListCardProps) {
 
         <div className={styles.footerDetails}>
           <div className={styles.genreTags}>
-            {game.genres.slice(0, 3).map((genre) => (
-              <span className={styles.genreTag} key={genre}>
-                {genre}
+            {labels.slice(0, 3).map((label) => (
+              <span className={styles.genreTag} key={label}>
+                {label}
               </span>
             ))}
           </div>

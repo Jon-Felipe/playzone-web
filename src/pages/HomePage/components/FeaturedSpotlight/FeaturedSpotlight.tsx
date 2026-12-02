@@ -3,6 +3,7 @@ import { FiBookmark, FiChevronLeft, FiChevronRight, FiPlay, FiThumbsUp } from 'r
 import { Link } from 'react-router';
 
 import { dummyGames } from '../../../../extras/dummy_data';
+import { getGameLabels } from '../../../../extras/genres';
 import { formatPrice } from '../../../../extras/helpers';
 import styles from './FeaturedSpotlight.module.css';
 
@@ -11,6 +12,7 @@ function FeaturedSpotlight() {
   const highlights = dummyGames.slice(0, 5);
   const featuredGame = highlights[featuredGameIndex];
   const edition = featuredGame.editions[0];
+  const labels = getGameLabels(featuredGame);
 
   return (
     <section className={styles.spotlight}>
@@ -27,7 +29,7 @@ function FeaturedSpotlight() {
               <FiThumbsUp aria-hidden='true' />
               {featuredGame.rating.label} ({featuredGame.rating.percentage}%)
             </span>
-            <span className={styles.locationBadge}>{featuredGame.genres[1]}</span>
+            <span className={styles.locationBadge}>{labels[1]}</span>
           </div>
 
           <div className={styles.gameInfo}>
@@ -37,8 +39,8 @@ function FeaturedSpotlight() {
             <p className={styles.description}>{featuredGame.description}</p>
 
             <div className={styles.genres}>
-              {featuredGame.genres.slice(0, 4).map((genre) => (
-                <span key={genre}>{genre}</span>
+              {labels.slice(0, 4).map((label) => (
+                <span key={label}>{label}</span>
               ))}
             </div>
 

@@ -94,6 +94,7 @@ function Header() {
             <div id='store-menu' className={styles.storeDropdown}>
               <NavLink
                 to='/store'
+                end
                 className={({ isActive }) =>
                   `${styles.dropdownLink} ${isActive ? styles.dropdownLinkActive : ''}`
                 }

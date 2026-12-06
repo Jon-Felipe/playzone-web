@@ -72,7 +72,7 @@ function GameCard({ game }: GameCardProps) {
           </span>
         </div>
 
-        <Link to={`/games/${game.id}`} className={styles.gameTitle}>
+        <Link to={`/games/${game.slug}`} className={styles.gameTitle}>
           {game.title}
         </Link>
 

@@ -546,6 +546,71 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.requestState {
+  min-height: 360px;
+  padding: var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.requestState > svg {
+  margin-bottom: var(--spacing-sm);
+  font-size: 32px;
+}
+
+.requestState h2 {
+  font-size: var(--text-xl);
+}
+
+.requestState p {
+  font-size: var(--text-sm);
+}
+
+.loadingIcon {
+  color: var(--primary-light);
+  animation: spin 1s linear infinite;
+}
+
+.errorIcon {
+  color: var(--error);
+}
+
+.retryButton {
+  min-height: 40px;
+  margin-top: var(--spacing-sm);
+  padding: 0 var(--spacing-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--white);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition:
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.retryButton:hover {
+  transform: translateY(-1px);
+  background: var(--primary-hover);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .pagination {
   min-height: 72px;
   margin-top: var(--spacing-lg);

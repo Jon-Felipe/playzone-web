@@ -20,7 +20,10 @@ import {
   FiSliders,
   FiChevronLeft,
   FiChevronRight,
+  FiAlertCircle,
+  FiRefreshCw,
 } from 'react-icons/fi';
+import { useGetGamesQuery } from '../../features/games/gamesApi';
 
 function StorePage() {
   const {
@@ -28,6 +31,9 @@ function StorePage() {
     toggleItem: toggleActiveFilter,
     clearItems: clearFilters,
   } = useToggleList<string>();
+
+  const { isLoading, isFetching, isError, refetch } = useGetGamesQuery();
+
   const [view, setView] = useState<GameCollectionView>('grid');
 
   return (
@@ -348,11 +354,43 @@ function StorePage() {
               </div>
             </div>
 
-            <GameCollection
-              games={dummyGames.slice(0, 6)}
-              view={view}
-              className={styles.storeGameCollection}
-            />
+            {isLoading || isFetching ? (
+              <div
+                className={styles.requestState}
+                role='status'
+                aria-live='polite'
+              >
+                <FiRefreshCw
+                  className={styles.loadingIcon}
+                  aria-hidden='true'
+                />
+                <h2>Loading games</h2>
+                <p>Fetching the latest titles for you...</p>
+              </div>
+            ) : isError ? (
+              <div className={styles.requestState} role='alert'>
+                <FiAlertCircle
+                  className={styles.errorIcon}
+                  aria-hidden='true'
+                />
+                <h2>Unable to load games</h2>
+                <p>Please check your connection and try again.</p>
+                <button
+                  type='button'
+                  className={styles.retryButton}
+                  onClick={refetch}
+                >
+                  <FiRefreshCw aria-hidden='true' />
+                  Try again
+                </button>
+              </div>
+            ) : (
+              <GameCollection
+                games={dummyGames.slice(0, 6)}
+                view={view}
+                className={styles.storeGameCollection}
+              />
+            )}
           </div>
 
           <div className={styles.pagination}>

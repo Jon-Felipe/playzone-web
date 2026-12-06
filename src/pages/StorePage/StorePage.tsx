@@ -6,6 +6,7 @@ import GameCollection, {
   type GameCollectionView,
 } from '../../components/GameCollection/GameCollection';
 import FilterSection from '../../components/FilterSection/FilterSection';
+import Pagination from '../../components/Pagination/Pagination';
 
 // extras
 import { dummyGames } from '../../extras/dummy_data';
@@ -18,8 +19,6 @@ import {
   FiList,
   FiX,
   FiSliders,
-  FiChevronLeft,
-  FiChevronRight,
   FiAlertCircle,
   FiRefreshCw,
 } from 'react-icons/fi';
@@ -28,6 +27,7 @@ import type { ApiGame } from '../../features/games/gamesTypes';
 import type { Game } from '../../types/game';
 
 const fallbackGame = dummyGames[0];
+const gamesPerPage = 6;
 
 function toStoreGame(game: ApiGame): Game {
   return {
@@ -49,15 +49,17 @@ function StorePage() {
     clearItems: clearFilters,
   } = useToggleList<string>();
 
+  const [page, setPage] = useState<number>(1);
+  const [view, setView] = useState<GameCollectionView>('grid');
+
   const {
     data: gamesResponse,
     isLoading,
     isFetching,
     isError,
     refetch,
-  } = useGetGamesQuery();
+  } = useGetGamesQuery({ page, limit: gamesPerPage });
 
-  const [view, setView] = useState<GameCollectionView>('grid');
   const games = gamesResponse?.items.map(toStoreGame) ?? [];
   const totalGames = gamesResponse?.total ?? 0;
   const firstGame =
@@ -426,54 +428,17 @@ function StorePage() {
             )}
           </div>
 
-          <div className={styles.pagination}>
-            <div className={styles.info}>
-              Showing{' '}
-              <strong>
-                {firstGame}–{lastGame}
-              </strong>{' '}
-              of <strong>{totalGames}</strong> games
-            </div>
-
-            <div className={styles.controls}>
-              <button
-                type='button'
-                className={`${styles.navButton} ${styles.disabled}`}
-                disabled
-              >
-                <FiChevronLeft aria-hidden='true' />
-                <span>Prev</span>
-              </button>
-
-              <button
-                type='button'
-                className={`${styles.page} ${styles.active}`}
-                aria-current='page'
-              >
-                1
-              </button>
-              <button type='button' className={styles.page}>
-                2
-              </button>
-              <button type='button' className={styles.page}>
-                3
-              </button>
-              <button type='button' className={styles.page}>
-                4
-              </button>
-
-              <span className={styles.ellipsis}>...</span>
-
-              <button type='button' className={styles.page}>
-                120
-              </button>
-
-              <button type='button' className={styles.navButton}>
-                <span>Next</span>
-                <FiChevronRight aria-hidden='true' />
-              </button>
-            </div>
-          </div>
+          {!isError && gamesResponse && (
+            <Pagination
+              currentPage={gamesResponse.page}
+              totalPages={gamesResponse.totalPages}
+              firstItem={firstGame}
+              lastItem={lastGame}
+              totalItems={gamesResponse.total}
+              disabled={isFetching}
+              onPageChange={setPage}
+            />
+          )}
         </section>
       </div>
     </>

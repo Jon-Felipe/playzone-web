@@ -24,6 +24,23 @@ import {
   FiRefreshCw,
 } from 'react-icons/fi';
 import { useGetGamesQuery } from '../../features/games/gamesApi';
+import type { ApiGame } from '../../features/games/gamesTypes';
+import type { Game } from '../../types/game';
+
+const fallbackGame = dummyGames[0];
+
+function toStoreGame(game: ApiGame): Game {
+  return {
+    ...fallbackGame,
+    id: game.id,
+    title: game.title,
+    subtitle: game.subtitle ?? 'A new gaming experience',
+    developer: game.developer,
+    releaseDate: game.releaseDate.slice(0, 10),
+    description: game.description,
+    coverImage: game.coverImage,
+  };
+}
 
 function StorePage() {
   const {
@@ -32,9 +49,22 @@ function StorePage() {
     clearItems: clearFilters,
   } = useToggleList<string>();
 
-  const { isLoading, isFetching, isError, refetch } = useGetGamesQuery();
+  const {
+    data: gamesResponse,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = useGetGamesQuery();
 
   const [view, setView] = useState<GameCollectionView>('grid');
+  const games = gamesResponse?.items.map(toStoreGame) ?? [];
+  const totalGames = gamesResponse?.total ?? 0;
+  const firstGame =
+    totalGames === 0
+      ? 0
+      : ((gamesResponse?.page ?? 1) - 1) * (gamesResponse?.limit ?? 0) + 1;
+  const lastGame = Math.min(firstGame + games.length - 1, totalGames);
 
   return (
     <>
@@ -344,8 +374,11 @@ function StorePage() {
           <div className={styles.results}>
             <div className={styles.resultsHeader}>
               <p>
-                Showing <strong>1–9</strong> of <strong>14,240</strong> matching
-                titles
+                Showing{' '}
+                <strong>
+                  {firstGame}–{lastGame}
+                </strong>{' '}
+                of <strong>{totalGames}</strong> matching titles
               </p>
 
               <div className={styles.liveStatus}>
@@ -386,7 +419,7 @@ function StorePage() {
               </div>
             ) : (
               <GameCollection
-                games={dummyGames.slice(0, 6)}
+                games={games}
                 view={view}
                 className={styles.storeGameCollection}
               />
@@ -395,7 +428,11 @@ function StorePage() {
 
           <div className={styles.pagination}>
             <div className={styles.info}>
-              Showing <strong>1–9</strong> of <strong>14,240</strong> games
+              Showing{' '}
+              <strong>
+                {firstGame}–{lastGame}
+              </strong>{' '}
+              of <strong>{totalGames}</strong> games
             </div>
 
             <div className={styles.controls}>

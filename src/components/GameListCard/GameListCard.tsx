@@ -1,10 +1,5 @@
 import { Link } from 'react-router';
-import {
-  FiCloud,
-  FiHeart,
-  FiMonitor,
-  FiThumbsUp,
-} from 'react-icons/fi';
+import { FiCloud, FiHeart, FiMonitor, FiThumbsUp } from 'react-icons/fi';
 
 // components
 import AddToCartButton from '../AddToCartButton/AddToCartButton';
@@ -30,7 +25,7 @@ function GameListCard({ game }: GameListCardProps) {
   return (
     <article className={styles.gameListCard}>
       <div className={styles.imageContainer}>
-        <Link to={`/games/${game.id}`} className={styles.imageLink}>
+        <Link to={`/games/${game.slug}`} className={styles.imageLink}>
           <img
             src={game.coverImage}
             alt={game.title}

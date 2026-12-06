@@ -34,6 +34,7 @@ function toStoreGame(game: ApiGame): Game {
     ...fallbackGame,
     id: game.id,
     title: game.title,
+    slug: game.slug,
     subtitle: game.subtitle ?? 'A new gaming experience',
     developer: game.developer,
     releaseDate: game.releaseDate.slice(0, 10),

@@ -42,6 +42,7 @@ export type GameEditionType = 'standard' | 'ultimate';
 export interface Game {
   id: string;
   title: string;
+  slug: string;
   subtitle?: string;
   developer: string;
   publisherId: PublisherId;

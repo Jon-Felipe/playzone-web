@@ -19,6 +19,12 @@ function getNavLinkClassName({ isActive }: { isActive: boolean }) {
 
 function Header() {
   const user = useAppSelector((state) => state.user);
+  const displayName =
+    user.currentUser?.profile?.displayName ||
+    [user.currentUser?.firstName, user.currentUser?.lastName]
+      .filter(Boolean)
+      .join(' ') ||
+    'Player';
   const cartItemCount = useAppSelector(selectCartCount);
   const { pathname } = useLocation();
   const [isStoreMenuOpen, setIsStoreMenuOpen] = useState(false);
@@ -164,18 +170,20 @@ function Header() {
 
         <div className={styles.divider} />
 
-        {user.isLoggedIn ? (
+        {user.currentUser ? (
           <Link
             to='/profile'
             className={styles.profile}
-            aria-label={`${user.name}'s profile`}
+            aria-label={`${displayName}'s profile`}
           >
             <div className={styles.avatar}>
-              {user.name.charAt(0).toUpperCase()}
+              {displayName.charAt(0).toUpperCase()}
               <span className={styles.onlineDot} />
             </div>
 
-            <span className={styles.level}>LVL 42</span>
+            <span className={styles.level}>
+              LVL {user.currentUser.profile?.level ?? 1}
+            </span>
           </Link>
         ) : (
           <Link to='/login' className={styles.loginLink}>

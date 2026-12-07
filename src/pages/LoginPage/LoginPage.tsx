@@ -26,6 +26,7 @@ import {
 
 // extras
 import { useAppDispatch } from '../../app/hooks';
+import { useLoginMutation } from '../../features/auth/authApi';
 import { setUser } from '../../features/user/userSlice';
 import styles from './LoginPage.module.css';
 
@@ -51,16 +52,33 @@ function getSafeReturnTo(returnTo: string | null) {
   }
 }
 
+function getLoginErrorMessage(error: unknown) {
+  if (
+    typeof error === 'object' &&
+    error !== null &&
+    'data' in error &&
+    typeof error.data === 'object' &&
+    error.data !== null &&
+    'message' in error.data &&
+    typeof error.data.message === 'string'
+  ) {
+    return error.data.message;
+  }
+
+  return 'Unable to sign in. Please check your credentials and try again.';
+}
+
 function LoginPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const returnTo = getSafeReturnTo(searchParams.get('returnTo'));
+  const [login, { isLoading }] = useLoginMutation();
 
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
 
-  function handleLogin(event: SubmitEvent<HTMLFormElement>) {
+  async function handleLogin(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (!email || !password) {
@@ -68,15 +86,19 @@ function LoginPage() {
       return;
     }
 
-    dispatch(
-      setUser({
-        id: '123',
-        name: 'Operative',
-        email: 'shadow_stalker99@playzone.gg',
-      }),
-    );
-    toast.success('Successfully logged in!');
-    navigate(returnTo, { replace: true });
+    try {
+      const response = await login({
+        email: email.trim(),
+        password,
+      }).unwrap();
+      localStorage.setItem('playzone-access-token', response.accessToken);
+
+      dispatch(setUser(response.user));
+      toast.success('Successfully logged in!');
+      navigate(returnTo, { replace: true });
+    } catch (error) {
+      toast.error(getLoginErrorMessage(error));
+    }
   }
 
   return (
@@ -170,8 +192,8 @@ function LoginPage() {
 
               <div className={styles.rememberRow}>
                 <label>
-                  <input type='checkbox' defaultChecked />
-                  <span>Remember this battlestation for 30 days</span>
+                  <FiShield aria-hidden='true' />
+                  <span>Secure battlestation authentication</span>
                 </label>
 
                 <div className={styles.protected}>
@@ -180,9 +202,13 @@ function LoginPage() {
                 </div>
               </div>
 
-              <button className={styles.loginButton} type='submit'>
-                Sign In to PLAYZONE
-                <FiArrowRight />
+              <button
+                className={styles.loginButton}
+                type='submit'
+                disabled={isLoading}
+              >
+                {isLoading ? 'Authenticating...' : 'Sign In to PLAYZONE'}
+                {!isLoading && <FiArrowRight />}
               </button>
 
               {/* SOCIAL LOGIN */}

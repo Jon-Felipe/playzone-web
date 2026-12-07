@@ -1,17 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
+import type { AuthUser } from '../auth/authTypes';
 
 interface UserState {
-  id: string;
-  name: string;
-  email: string;
+  currentUser: AuthUser | null;
   isLoggedIn: boolean;
 }
 
 const initialState: UserState = {
-  id: '',
-  name: '',
-  email: '',
+  currentUser: null,
   isLoggedIn: false,
 };
 
@@ -19,19 +16,12 @@ const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    setUser(
-      state,
-      action: PayloadAction<{ id: string; name: string; email: string }>,
-    ) {
-      state.id = action.payload.id;
-      state.name = action.payload.name;
-      state.email = action.payload.email;
+    setUser(state, action: PayloadAction<AuthUser>) {
+      state.currentUser = action.payload;
       state.isLoggedIn = true;
     },
     logout(state) {
-      state.id = '';
-      state.name = '';
-      state.email = '';
+      state.currentUser = null;
       state.isLoggedIn = false;
     },
   },

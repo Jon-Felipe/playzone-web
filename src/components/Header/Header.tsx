@@ -20,6 +20,7 @@ function getNavLinkClassName({ isActive }: { isActive: boolean }) {
 function Header() {
   const user = useAppSelector((state) => state.user);
   const displayName =
+    user.currentUser?.gamerTag ||
     user.currentUser?.profile?.displayName ||
     [user.currentUser?.firstName, user.currentUser?.lastName]
       .filter(Boolean)

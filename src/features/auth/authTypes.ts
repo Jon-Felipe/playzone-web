@@ -15,6 +15,7 @@ export interface AuthUser {
   id: string;
   firstName: string;
   lastName: string;
+  gamerTag: string;
   email: string;
   role: UserRole;
   status: UserStatus;
@@ -45,6 +46,7 @@ export interface LoginRequest {
 export interface RegisterRequest {
   firstName: string;
   lastName: string;
+  gamerTag: string;
   email: string;
   password: string;
 }

@@ -438,6 +438,12 @@
   gap: 17px;
 }
 
+.nameFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -477,8 +483,7 @@
   font-size: 15px;
 }
 
-.inputWrapper input,
-.inputWrapper select {
+.inputWrapper input {
   width: 100%;
   height: 100%;
   min-width: 0;
@@ -491,33 +496,10 @@
   font-weight: 600;
 }
 
-.inputWrapper select {
-  appearance: none;
-  padding-right: 20px;
-  cursor: pointer;
-}
-
-.inputWrapper select option {
-  background: var(--surface);
-  color: var(--text-primary);
-}
-
 .atSymbol {
   font-size: 18px;
   font-weight: 800;
   color: var(--primary-light);
-}
-
-.serverIcon {
-  color: var(--tertiary);
-}
-
-.selectArrow {
-  position: absolute;
-  right: 12px;
-  color: var(--text-secondary);
-  pointer-events: none;
-  font-size: 18px;
 }
 
 /* TERMS */
@@ -573,9 +555,14 @@
     filter var(--transition);
 }
 
-.submitButton:hover {
+.submitButton:hover:not(:disabled) {
   transform: translateY(-1px);
   filter: brightness(1.08);
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .submitButton svg {
@@ -667,6 +654,10 @@
 
   .socialButtons {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nameFields {
+    grid-template-columns: 1fr;
   }
 
   .playerBottom {

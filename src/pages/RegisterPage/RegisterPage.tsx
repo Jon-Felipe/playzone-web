@@ -1,4 +1,6 @@
-import { Link } from 'react-router';
+import { useState, type SubmitEvent } from 'react';
+import { Link, useNavigate } from 'react-router';
+import { toast } from 'react-toastify';
 import styles from './RegisterPage.module.css';
 import {
   FiZap,
@@ -8,8 +10,8 @@ import {
   FiCloud,
   FiAtSign,
   FiLock,
-  FiServer,
   FiArrowRight,
+  FiUser,
 } from 'react-icons/fi';
 import {
   FaSteam,
@@ -18,8 +20,62 @@ import {
   FaApple,
   FaFingerprint,
 } from 'react-icons/fa';
+import { useAppDispatch } from '../../app/hooks';
+import { useRegisterMutation } from '../../features/auth/authApi';
+import { setUser } from '../../features/user/userSlice';
+
+function getRegisterErrorMessage(error: unknown) {
+  if (
+    typeof error === 'object' &&
+    error !== null &&
+    'data' in error &&
+    typeof error.data === 'object' &&
+    error.data !== null &&
+    'message' in error.data &&
+    typeof error.data.message === 'string'
+  ) {
+    return error.data.message;
+  }
+
+  return 'Unable to create your account. Please try again.';
+}
 
 function RegisterPage() {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const [register, { isLoading }] = useRegisterMutation();
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
+  const [gamerTag, setGamerTag] = useState('');
+  const [password, setPassword] = useState('');
+
+  async function handleRegister(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!firstName || !lastName || !email || !gamerTag || !password) {
+      toast.error('Please complete all account fields.');
+      return;
+    }
+
+    try {
+      const response = await register({
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        gamerTag: gamerTag.trim(),
+        email: email.trim(),
+        password,
+      }).unwrap();
+
+      localStorage.setItem('playzone-access-token', response.accessToken);
+      dispatch(setUser(response.user));
+      toast.success('Your PLAYZONE account has been created!');
+      navigate('/', { replace: true });
+    } catch (error) {
+      toast.error(getRegisterErrorMessage(error));
+    }
+  }
+
   return (
     <div className={styles.page}>
       {/* LEFT PANEL */}
@@ -177,53 +233,108 @@ function RegisterPage() {
         </div>
 
         {/* FORM */}
-        <div className={styles.form}>
-          <div className={styles.field}>
-            <label>Operative Email</label>
+        <form className={styles.form} onSubmit={handleRegister}>
+          <div className={styles.nameFields}>
+            <div className={styles.field}>
+              <label htmlFor='register-first-name'>First Name</label>
 
-            <div className={styles.inputWrapper}>
-              <FiAtSign />
-              <input type='email' placeholder='alex.vance@apexnode.gg' />
+              <div className={styles.inputWrapper}>
+                <FiUser aria-hidden='true' />
+                <input
+                  id='register-first-name'
+                  name='firstName'
+                  type='text'
+                  autoComplete='given-name'
+                  placeholder='Alex'
+                  value={firstName}
+                  onChange={(event) => setFirstName(event.target.value)}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className={styles.field}>
+              <label htmlFor='register-last-name'>Last Name</label>
+
+              <div className={styles.inputWrapper}>
+                <FiUser aria-hidden='true' />
+                <input
+                  id='register-last-name'
+                  name='lastName'
+                  type='text'
+                  autoComplete='family-name'
+                  placeholder='Vance'
+                  value={lastName}
+                  onChange={(event) => setLastName(event.target.value)}
+                  required
+                />
+              </div>
             </div>
           </div>
 
           <div className={styles.field}>
-            <label>Network GamerTag</label>
+            <label htmlFor='register-email'>Operative Email</label>
 
             <div className={styles.inputWrapper}>
-              <span className={styles.atSymbol}>@</span>
-              <input type='text' placeholder='VortexOperative' />
+              <FiAtSign aria-hidden='true' />
+              <input
+                id='register-email'
+                name='email'
+                type='email'
+                autoComplete='email'
+                placeholder='alex.vance@apexnode.gg'
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
             </div>
           </div>
 
           <div className={styles.field}>
-            <label>Cyber-Vault Password</label>
+            <label htmlFor='register-gamer-tag'>Network GamerTag</label>
 
             <div className={styles.inputWrapper}>
-              <FiLock />
-              <input type='password' placeholder='Create a secure password' />
+              <span className={styles.atSymbol} aria-hidden='true'>
+                @
+              </span>
+              <input
+                id='register-gamer-tag'
+                name='gamerTag'
+                type='text'
+                autoComplete='nickname'
+                placeholder='VortexOperative'
+                value={gamerTag}
+                onChange={(event) => setGamerTag(event.target.value)}
+                required
+              />
             </div>
           </div>
 
           <div className={styles.field}>
-            <label>Server Cluster & Routing Node</label>
+            <label htmlFor='register-password'>Cyber-Vault Password</label>
 
             <div className={styles.inputWrapper}>
-              <FiServer className={styles.serverIcon} />
-              <select defaultValue='us-east'>
-                <option value='us-east'>
-                  US-East Array (Virginia Core • 11ms live)
-                </option>
-                <option value='eu-west'>EU-West Array</option>
-                <option value='asia'>Asia-Pacific Array</option>
-              </select>
-              <span className={styles.selectArrow}>⌄</span>
+              <FiLock aria-hidden='true' />
+              <input
+                id='register-password'
+                name='password'
+                type='password'
+                autoComplete='new-password'
+                placeholder='Create a secure password'
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
             </div>
           </div>
 
           {/* TERMS */}
           <div className={styles.terms}>
-            <input type='checkbox' defaultChecked />
+            <input
+              type='checkbox'
+              defaultChecked
+              aria-label='Accept terms and privacy policies'
+            />
             <p>
               I agree to the <a>Terms of Service</a>, <a>Privacy Charter</a>,
               and <a>Direct Cloud License.</a>
@@ -231,11 +342,15 @@ function RegisterPage() {
           </div>
 
           {/* SUBMIT */}
-          <button type='button' className={styles.submitButton}>
-            Initialize Operative Account
-            <FiArrowRight />
+          <button
+            type='submit'
+            className={styles.submitButton}
+            disabled={isLoading}
+          >
+            {isLoading ? 'Creating Account...' : 'Initialize Operative Account'}
+            {!isLoading && <FiArrowRight aria-hidden='true' />}
           </button>
-        </div>
+        </form>
 
         {/* GUARANTEES */}
         <div className={styles.guarantees}>

@@ -9,6 +9,7 @@ import ReviewPage from './pages/ReviewPage/ReviewPage';
 import LoginPage from './pages/LoginPage/LoginPage';
 import RegisterPage from './pages/RegisterPage/RegisterPage';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
+import SettingsPage from './pages/ProfilePage/SettingsPage/SettingsPage';
 import GamesPage from './pages/GamesPage/GamesPage';
 import GenresPage from './pages/GenresPage/GenresPage';
 import PublisherPage from './pages/PublishersPage/PublisherPage';
@@ -31,6 +32,7 @@ function App() {
           <Route path='register' element={<RegisterPage />} />
           <Route path='profile' element={<ProfileLayout />}>
             <Route index element={<ProfilePage />} />
+            <Route path='settings' element={<SettingsPage />} />
           </Route>
           <Route path='games/:id' element={<GamesPage />} />
           <Route path='cart' element={<CheckoutLayout />}>

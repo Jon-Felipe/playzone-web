@@ -2,8 +2,8 @@ import { Navigate, Outlet, useLocation } from 'react-router';
 
 import { useAppSelector } from '../../app/hooks';
 import { checkoutSteps, isStepUnlocked } from '../../extras/checkoutSteps';
-import CheckoutHeader from '../CheckoutHeader/CheckoutHeader';
-import OrderSummary from '../OrderSummary/OrderSummary';
+import CheckoutHeader from '../../pages/Checkout/components/CheckoutHeader/CheckoutHeader';
+import OrderSummary from '../../pages/Checkout/components/OrderSummary/OrderSummary';
 import styles from './CheckoutLayout.module.css';
 
 function CheckoutLayout() {

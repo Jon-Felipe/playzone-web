@@ -3,9 +3,9 @@ import { BrowserRouter, Routes, Route } from 'react-router';
 // pages
 import HomePage from './pages/HomePage/HomePage';
 import StorePage from './pages/StorePage/StorePage';
-import CartPage from './pages/CartPage/CartPage';
-import PaymentPage from './pages/PaymentPage/PaymentPage';
-import ReviewPage from './pages/ReviewPage/ReviewPage';
+import CartPage from './pages/Checkout/CartPage/CartPage';
+import PaymentPage from './pages/Checkout/PaymentPage/PaymentPage';
+import ReviewPage from './pages/Checkout/ReviewPage/ReviewPage';
 import LoginPage from './pages/LoginPage/LoginPage';
 import RegisterPage from './pages/RegisterPage/RegisterPage';
 import ProfilePage from './pages/ProfilePage/ProfilePage';

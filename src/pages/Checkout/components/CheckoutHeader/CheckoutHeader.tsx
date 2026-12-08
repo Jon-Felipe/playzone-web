@@ -2,9 +2,9 @@ import { Fragment } from 'react';
 import { NavLink } from 'react-router';
 import { FiCheck, FiMinus } from 'react-icons/fi';
 
-import { useAppSelector } from '../../app/hooks';
-import { selectCartCount } from '../../features/cart/cartSelectors';
-import { checkoutSteps, isStepUnlocked } from '../../extras/checkoutSteps';
+import { useAppSelector } from '../../../../app/hooks';
+import { selectCartCount } from '../../../../features/cart/cartSelectors';
+import { checkoutSteps, isStepUnlocked } from '../../../../extras/checkoutSteps';
 import styles from './CheckoutHeader.module.css';
 
 function CheckoutHeader() {

@@ -8,10 +8,10 @@ import {
 } from 'react-icons/fi';
 import { FaApplePay, FaCcVisa, FaCcMastercard, FaPaypal } from 'react-icons/fa';
 
-import { useAppDispatch, useAppSelector } from '../../app/hooks';
-import { selectOrderTotals } from '../../features/cart/cartSelectors';
-import { completeStep } from '../../features/cart/cartSlice';
-import { formatPrice } from '../../extras/helpers';
+import { useAppDispatch, useAppSelector } from '../../../../app/hooks';
+import { selectOrderTotals } from '../../../../features/cart/cartSelectors';
+import { completeStep } from '../../../../features/cart/cartSlice';
+import { formatPrice } from '../../../../extras/helpers';
 import styles from './OrderSummary.module.css';
 
 const benefits = [

@@ -1,11 +1,11 @@
 import { FiBookmark, FiGift, FiTrash2 } from 'react-icons/fi';
 
-import { useAppDispatch } from '../../../../app/hooks';
-import { removeItem } from '../../../../features/cart/cartSlice';
-import type { CartItem } from '../../../../features/cart/cartSlice';
-import type { Game, GameEdition } from '../../../../types/game';
-import { formatPrice, getDiscount } from '../../../../extras/helpers';
-import { getGameLabels } from '../../../../extras/genres';
+import { useAppDispatch } from '../../../../../app/hooks';
+import { removeItem } from '../../../../../features/cart/cartSlice';
+import type { CartItem } from '../../../../../features/cart/cartSlice';
+import type { Game, GameEdition } from '../../../../../types/game';
+import { formatPrice, getDiscount } from '../../../../../extras/helpers';
+import { getGameLabels } from '../../../../../extras/genres';
 import styles from './CartGameCard.module.css';
 
 interface CartGameCardProps {

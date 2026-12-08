@@ -1,8 +1,8 @@
 import { FiTrash2 } from 'react-icons/fi';
 
-import { useAppDispatch, useAppSelector } from '../../app/hooks';
-import { selectCartLines } from '../../features/cart/cartSelectors';
-import { clearCart } from '../../features/cart/cartSlice';
+import { useAppDispatch, useAppSelector } from '../../../app/hooks';
+import { selectCartLines } from '../../../features/cart/cartSelectors';
+import { clearCart } from '../../../features/cart/cartSlice';
 import CartGameCard from './components/CartGameCard/CartGameCard';
 import styles from './CartPage.module.css';
 

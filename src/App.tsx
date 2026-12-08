@@ -16,6 +16,7 @@ import PublisherPage from './pages/PublishersPage/PublisherPage';
 // components
 import SiteLayout from './components/Layouts/SiteLayout';
 import CheckoutLayout from './components/Layouts/CheckoutLayout';
+import ProfileLayout from './components/Layouts/ProfileLayout';
 
 function App() {
   return (
@@ -28,7 +29,9 @@ function App() {
           <Route path='store/publishers' element={<PublisherPage />} />
           <Route path='login' element={<LoginPage />} />
           <Route path='register' element={<RegisterPage />} />
-          <Route path='profile' element={<ProfilePage />} />
+          <Route path='profile' element={<ProfileLayout />}>
+            <Route index element={<ProfilePage />} />
+          </Route>
           <Route path='games/:id' element={<GamesPage />} />
           <Route path='cart' element={<CheckoutLayout />}>
             <Route index element={<CartPage />} />

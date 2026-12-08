@@ -1,8 +1,8 @@
-.profileContainer {
+.statsContainer {
   width: 100%;
   max-width: 1600px;
   margin-inline: auto;
-  padding: var(--spacing-xl) var(--spacing-2xl);
+  padding: 0 var(--spacing-2xl) var(--spacing-xl);
   color: var(--text-primary);
   font-family: var(--font-body);
 }
@@ -33,7 +33,7 @@
 }
 
 @media (max-width: 1100px) {
-  .profileContainer {
+  .statsContainer {
     padding-inline: var(--spacing-lg);
   }
 }
@@ -45,19 +45,23 @@
 }
 
 @media (max-width: 750px) {
-  .profileContainer {
-    padding: var(--spacing-md);
+  .statsContainer {
+    padding-inline: var(--spacing-md);
   }
 }
 
 @media (max-width: 550px) {
+  .statsContainer {
+    padding-bottom: var(--spacing-lg);
+  }
+
   .dashboard {
     padding-inline: var(--spacing-sm);
   }
 }
 
 @media (max-width: 420px) {
-  .profileContainer {
-    padding: var(--spacing-sm);
+  .statsContainer {
+    padding-inline: var(--spacing-sm);
   }
 }

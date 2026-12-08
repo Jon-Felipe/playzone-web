@@ -14,6 +14,6 @@ export const api = createApi({
       return headers;
     },
   }),
-  tagTypes: ['Game'],
+  tagTypes: ['Game', 'Profile'],
   endpoints: () => ({}),
 });

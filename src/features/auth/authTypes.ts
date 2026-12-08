@@ -20,22 +20,6 @@ export interface AuthUser {
   role: UserRole;
   status: UserStatus;
   publisherId: string | null;
-  profile: AuthUserProfile | null;
-}
-
-export interface AuthUserProfile {
-  id: string;
-  userId: string;
-  displayName: string;
-  avatarUrl: string | null;
-  coverUrl: string | null;
-  bio: string | null;
-  country: string | null;
-  level: number;
-  xp: number;
-  isPublic: boolean;
-  createdAt: string;
-  updatedAt: string;
 }
 
 export interface LoginRequest {

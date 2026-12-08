@@ -21,7 +21,6 @@ function Header() {
   const user = useAppSelector((state) => state.user);
   const displayName =
     user.currentUser?.gamerTag ||
-    user.currentUser?.profile?.displayName ||
     [user.currentUser?.firstName, user.currentUser?.lastName]
       .filter(Boolean)
       .join(' ') ||
@@ -181,10 +180,6 @@ function Header() {
               {displayName.charAt(0).toUpperCase()}
               <span className={styles.onlineDot} />
             </div>
-
-            <span className={styles.level}>
-              LVL {user.currentUser.profile?.level ?? 1}
-            </span>
           </Link>
         ) : (
           <Link to='/login' className={styles.loginLink}>

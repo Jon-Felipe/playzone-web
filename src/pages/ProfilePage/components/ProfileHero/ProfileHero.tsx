@@ -2,17 +2,19 @@ import {
   FaCalendarAlt,
   FaCheckCircle,
   FaCloud,
-  FaCog,
   FaMapMarkerAlt,
-  FaPen,
   FaShareAlt,
+  FaSignOutAlt,
   FaTrophy,
   FaWifi,
 } from 'react-icons/fa';
+import { useNavigate } from 'react-router';
 
 import heroImage from '../../../../assets/hero.png';
-import { useAppSelector } from '../../../../app/hooks';
+import { useAppDispatch, useAppSelector } from '../../../../app/hooks';
+import { api } from '../../../../app/api/api';
 import ProgressBar from '../../../../components/ProgressBar/ProgressBar';
+import { logout } from '../../../../features/user/userSlice';
 import type { UserProfile } from '../../../../features/user/userTypes';
 import styles from './ProfileHero.module.css';
 
@@ -24,6 +26,8 @@ interface ProfileHeroProps {
 const XP_PER_LEVEL = 10_000;
 
 function ProfileHero({ profile, isLoading }: ProfileHeroProps) {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const gamerTag = useAppSelector((state) => state.user.currentUser?.gamerTag);
   const xp = profile?.xp ?? 0;
   const level = profile?.level ?? 1;
@@ -35,6 +39,13 @@ function ProfileHero({ profile, isLoading }: ProfileHeroProps) {
         year: 'numeric',
       }).format(new Date(profile.createdAt))
     : '';
+
+  function handleLogout() {
+    localStorage.removeItem('playzone-access-token');
+    dispatch(logout());
+    dispatch(api.util.resetApiState());
+    navigate('/login', { replace: true });
+  }
 
   return (
     <section className={styles.profileHero}>
@@ -98,18 +109,15 @@ function ProfileHero({ profile, isLoading }: ProfileHeroProps) {
 
         <div className={styles.profileRight}>
           <div className={styles.actions}>
-            <button type='button' className={styles.editButton}>
-              <FaPen aria-hidden='true' /> Edit Profile
-            </button>
             <button type='button' className={styles.shareButton}>
               <FaShareAlt aria-hidden='true' /> Share Profile
             </button>
             <button
               type='button'
-              className={styles.settingsButton}
-              aria-label='Profile settings'
+              className={styles.logoutButton}
+              onClick={handleLogout}
             >
-              <FaCog aria-hidden='true' />
+              <FaSignOutAlt aria-hidden='true' /> Log out
             </button>
           </div>
 

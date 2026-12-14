@@ -228,24 +228,15 @@
   white-space: nowrap;
 }
 
-.editButton {
-  background: linear-gradient(120deg, var(--primary), var(--primary-hover));
-  color: var(--white);
-  box-shadow: var(--shadow-md);
-}
-
 .shareButton,
-.settingsButton {
+.logoutButton {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-primary);
 }
 
-.settingsButton {
-  width: 42px;
-  padding: 0 !important;
-  color: var(--text-secondary);
-  font-size: 15px !important;
+.logoutButton {
+  color: #f87171;
 }
 
 .levelCard {

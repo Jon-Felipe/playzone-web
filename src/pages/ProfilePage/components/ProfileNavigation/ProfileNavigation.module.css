@@ -66,37 +66,6 @@
   box-shadow: 0 0 10px color-mix(in srgb, var(--tertiary) 40%, transparent);
 }
 
-.publicView {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-muted);
-  font-size: 11px;
-  font-weight: 750;
-  white-space: nowrap;
-  padding-right: 5px;
-}
-
-.viewButton {
-  width: 34px;
-  height: 34px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: var(--surface-hover);
-  color: var(--text-secondary);
-  font-size: 15px;
-  display: grid;
-  place-items: center;
-  transition:
-    color var(--transition),
-    background-color var(--transition);
-}
-
-.viewButton:hover {
-  color: var(--white);
-  filter: brightness(1.08);
-}
-
 @media (max-width: 1100px) {
   .navItem {
     padding: 10px;
@@ -120,7 +89,4 @@
     font-size: 12px;
   }
 
-  .publicView {
-    align-self: flex-end;
-  }
 }

@@ -1,7 +1,7 @@
 import {
   FaBookmark,
-  FaEye,
   FaGamepad,
+  FaStore,
   FaSlidersH,
   FaThLarge,
   FaTrophy,
@@ -9,9 +9,10 @@ import {
 } from 'react-icons/fa';
 import { NavLink } from 'react-router';
 
+import { useAppSelector } from '../../../../app/hooks';
 import styles from './ProfileNavigation.module.css';
 
-const navigation = [
+const baseNavigation = [
   { name: 'Overview', path: '/profile', icon: <FaThLarge /> },
   {
     name: 'Library',
@@ -44,6 +45,21 @@ const navigation = [
 ];
 
 function ProfileNavigation() {
+  const currentUser = useAppSelector((state) => state.user.currentUser);
+  const isPublisher =
+    currentUser?.role === 'publisher' || Boolean(currentUser?.publisherId);
+  const navigation = isPublisher
+    ? [
+        ...baseNavigation.slice(0, -1),
+        {
+          name: 'Publisher Studio',
+          path: '/profile/publisher',
+          icon: <FaStore />,
+        },
+        baseNavigation[baseNavigation.length - 1],
+      ]
+    : baseNavigation;
+
   return (
     <nav className={styles.profileNav}>
       <div className={styles.navItems}>
@@ -64,16 +80,6 @@ function ProfileNavigation() {
         ))}
       </div>
 
-      <div className={styles.publicView}>
-        <span>Public Profile View</span>
-        <button
-          type='button'
-          className={styles.viewButton}
-          aria-label='Preview public profile'
-        >
-          <FaEye aria-hidden='true' />
-        </button>
-      </div>
     </nav>
   );
 }

@@ -1,6 +1,7 @@
 const UserRole = {
-  ADMIN: 'ADMIN',
-  USER: 'USER',
+  ADMIN: 'admin',
+  CUSTOMER: 'customer',
+  PUBLISHER: 'publisher',
 } as const;
 
 const UserStatus = {

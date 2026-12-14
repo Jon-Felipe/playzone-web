@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from '../../../app/hooks';
 import type { ProfileOutletContext } from '../../../components/Layouts/ProfileLayout';
 import { useUpdateProfileMutation } from '../../../features/user/userApi';
 import { setUser } from '../../../features/user/userSlice';
+import PublisherSettings from './PublisherSettings';
 import styles from './SettingsPage.module.css';
 
 interface ProfileFormValues {
@@ -39,6 +40,9 @@ function SettingsPage() {
   const { profile, isLoading: isProfileLoading } =
     useOutletContext<ProfileOutletContext>();
   const [updateProfile, { isLoading: isSaving }] = useUpdateProfileMutation();
+  const [activeSection, setActiveSection] = useState<'profile' | 'publisher'>(
+    'profile',
+  );
   const [formChanges, setFormChanges] = useState<Partial<ProfileFormValues>>(
     {},
   );
@@ -112,21 +116,43 @@ function SettingsPage() {
 
       <div className={styles.content}>
         <aside className={styles.settingsNav} aria-label='Settings sections'>
-          <button className={styles.active} type='button'>
+          <button
+            className={activeSection === 'profile' ? styles.active : ''}
+            type='button'
+            onClick={() => setActiveSection('profile')}
+          >
             Profile
           </button>
           <button type='button'>Account</button>
           <button type='button'>Privacy</button>
           <button type='button'>Notifications</button>
+          <button
+            className={activeSection === 'publisher' ? styles.active : ''}
+            type='button'
+            onClick={() => setActiveSection('publisher')}
+          >
+            Publisher
+          </button>
         </aside>
 
         <div className={styles.panel}>
           <div className={styles.panelHeader}>
-            <h2>Profile Information</h2>
-            <p>Update the information displayed on your profile.</p>
+            <h2>
+              {activeSection === 'profile'
+                ? 'Profile Information'
+                : 'Publisher Settings'}
+            </h2>
+            <p>
+              {activeSection === 'profile'
+                ? 'Update the information displayed on your profile.'
+                : 'Create and manage your Playzone publishing identity.'}
+            </p>
           </div>
 
-          <form className={styles.form} onSubmit={handleSubmit}>
+          {activeSection === 'publisher' ? (
+            <PublisherSettings />
+          ) : (
+            <form className={styles.form} onSubmit={handleSubmit}>
             <div className={`${styles.mediaPlaceholders} ${styles.fullWidth}`}>
               <div className={styles.coverPlaceholder}>
                 <FiImage aria-hidden='true' />
@@ -252,7 +278,8 @@ function SettingsPage() {
                 {isSaving ? 'Saving...' : 'Save Changes'}
               </button>
             </div>
-          </form>
+            </form>
+          )}
         </div>
       </div>
     </section>

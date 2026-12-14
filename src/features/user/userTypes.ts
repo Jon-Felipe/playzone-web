@@ -12,3 +12,17 @@ export interface UserProfile {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface GetProfileResponse {
+  profile: UserProfile;
+}
+
+export interface UpdateProfileRequest {
+  displayName: string;
+  avatarUrl: string | null;
+  coverUrl: string | null;
+  gamerTag: string;
+  bio: string | null;
+  country: string | null;
+  isPublic: boolean;
+}

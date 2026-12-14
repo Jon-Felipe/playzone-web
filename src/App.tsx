@@ -18,27 +18,35 @@ import PublisherPage from './pages/PublishersPage/PublisherPage';
 import SiteLayout from './components/Layouts/SiteLayout';
 import CheckoutLayout from './components/Layouts/CheckoutLayout';
 import ProfileLayout from './components/Layouts/ProfileLayout';
+import RequireAuth from './components/Layouts/RequireAuth';
+import SessionBootstrap from './components/Layouts/SessionBootstrap';
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path='/' element={<SiteLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path='store' element={<StorePage />} />
-          <Route path='store/genres' element={<GenresPage />} />
-          <Route path='store/publishers' element={<PublisherPage />} />
-          <Route path='login' element={<LoginPage />} />
-          <Route path='register' element={<RegisterPage />} />
-          <Route path='profile' element={<ProfileLayout />}>
-            <Route index element={<ProfilePage />} />
-            <Route path='settings' element={<SettingsPage />} />
-          </Route>
-          <Route path='games/:id' element={<GamesPage />} />
-          <Route path='cart' element={<CheckoutLayout />}>
-            <Route index element={<CartPage />} />
-            <Route path='payment' element={<PaymentPage />} />
-            <Route path='review' element={<ReviewPage />} />
+        <Route element={<SessionBootstrap />}>
+          <Route path='/' element={<SiteLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path='store' element={<StorePage />} />
+            <Route path='store/genres' element={<GenresPage />} />
+            <Route path='store/publishers' element={<PublisherPage />} />
+            <Route path='login' element={<LoginPage />} />
+            <Route path='register' element={<RegisterPage />} />
+            <Route element={<RequireAuth />}>
+              <Route path='profile' element={<ProfileLayout />}>
+                <Route index element={<ProfilePage />} />
+                <Route path='settings' element={<SettingsPage />} />
+              </Route>
+            </Route>
+            <Route path='games/:id' element={<GamesPage />} />
+            <Route path='cart' element={<CheckoutLayout />}>
+              <Route index element={<CartPage />} />
+              <Route element={<RequireAuth />}>
+                <Route path='payment' element={<PaymentPage />} />
+                <Route path='review' element={<ReviewPage />} />
+              </Route>
+            </Route>
           </Route>
         </Route>
       </Routes>

@@ -14,13 +14,13 @@ export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus];
 
 export interface AuthUser {
   id: string;
-  firstName: string;
-  lastName: string;
   gamerTag: string;
   email: string;
   role: UserRole;
-  status: UserStatus;
   publisherId: string | null;
+  firstName?: string;
+  lastName?: string;
+  status?: UserStatus;
 }
 
 export interface LoginRequest {
@@ -40,5 +40,7 @@ export interface LoginResponse {
   accessToken: string;
   user: AuthUser;
 }
+
+export type CurrentUserResponse = AuthUser | { user: AuthUser };
 
 export type RegisterResponse = LoginResponse;

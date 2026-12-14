@@ -17,7 +17,7 @@ function ProfileLayout() {
   return (
     <>
       <div className={styles.profileHeader}>
-        <ProfileHero />
+        <ProfileHero profile={profile} isLoading={isLoading} />
         <ProfileNavigation />
       </div>
       <Outlet context={{ profile, isLoading } satisfies ProfileOutletContext} />

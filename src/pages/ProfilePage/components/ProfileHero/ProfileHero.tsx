@@ -11,13 +11,38 @@ import {
 } from 'react-icons/fa';
 
 import heroImage from '../../../../assets/hero.png';
+import { useAppSelector } from '../../../../app/hooks';
 import ProgressBar from '../../../../components/ProgressBar/ProgressBar';
+import type { UserProfile } from '../../../../features/user/userTypes';
 import styles from './ProfileHero.module.css';
 
-function ProfileHero() {
+interface ProfileHeroProps {
+  profile: UserProfile | undefined;
+  isLoading: boolean;
+}
+
+const XP_PER_LEVEL = 10_000;
+
+function ProfileHero({ profile, isLoading }: ProfileHeroProps) {
+  const gamerTag = useAppSelector((state) => state.user.currentUser?.gamerTag);
+  const xp = profile?.xp ?? 0;
+  const level = profile?.level ?? 1;
+  const xpProgress = (xp / XP_PER_LEVEL) * 100;
+  const remainingXp = Math.max(0, XP_PER_LEVEL - xp);
+  const memberSince = profile
+    ? new Intl.DateTimeFormat('en', {
+        month: 'long',
+        year: 'numeric',
+      }).format(new Date(profile.createdAt))
+    : '';
+
   return (
     <section className={styles.profileHero}>
-      <div className={styles.coverImage} />
+      <div className={styles.coverImage}>
+        {profile?.coverUrl && (
+          <img src={profile.coverUrl} alt='' className={styles.coverPhoto} />
+        )}
+      </div>
 
       <div className={styles.serverStatus}>
         <span className={styles.statusDot} />
@@ -27,26 +52,38 @@ function ProfileHero() {
 
       <div className={styles.profileContent}>
         <div className={styles.avatarWrapper}>
-          <img src={heroImage} alt='Profile avatar' className={styles.avatar} />
+          <img
+            src={profile?.avatarUrl ?? heroImage}
+            alt={`${profile?.displayName ?? 'User'} avatar`}
+            className={styles.avatar}
+          />
           <span className={styles.onlineIndicator} />
         </div>
 
         <div className={styles.profileInfo}>
           <div className={styles.nameRow}>
-            <h1>Operative</h1>
+            <h1>
+              {isLoading
+                ? 'Loading profile...'
+                : (profile?.displayName ?? 'Unnamed Player')}
+            </h1>
             <FaCheckCircle className={styles.verified} />
-            <span className={styles.username}>@shadow_stalker99</span>
+            {gamerTag && <span className={styles.username}>@{gamerTag}</span>}
           </div>
 
           <div className={styles.badges}>
-            <span className={styles.badge}>
-              <FaCalendarAlt /> Member since April 2024
-            </span>
-            <span className={styles.badge}>
-              <FaMapMarkerAlt /> South Africa
-            </span>
+            {memberSince && (
+              <span className={styles.badge}>
+                <FaCalendarAlt /> Member since {memberSince}
+              </span>
+            )}
+            {profile?.country && (
+              <span className={styles.badge}>
+                <FaMapMarkerAlt /> {profile.country}
+              </span>
+            )}
             <span className={`${styles.badge} ${styles.elite}`}>
-              <FaTrophy /> Elite Tier
+              <FaTrophy /> Level {level}
             </span>
             <span className={`${styles.badge} ${styles.cloud}`}>
               <FaCloud /> Cloud: Synchronized
@@ -56,10 +93,7 @@ function ProfileHero() {
             </span>
           </div>
 
-          <p className={styles.bio}>
-            "Exploring new worlds, chasing impossible builds, and never leaving
-            a side quest unfinished."
-          </p>
+          {profile?.bio && <p className={styles.bio}>"{profile.bio}"</p>}
         </div>
 
         <div className={styles.profileRight}>
@@ -82,21 +116,25 @@ function ProfileHero() {
           <div className={styles.levelCard}>
             <div className={styles.levelTop}>
               <div className={styles.levelInfo}>
-                <span className={styles.levelNumber}>LVL 42</span>
-                <strong>Elite Tier</strong>
+                <span className={styles.levelNumber}>LVL {level}</span>
+                <strong>Current Level</strong>
               </div>
-              <span className={styles.xpText}>7,840 / 10,000 XP</span>
+              <span className={styles.xpText}>
+                {xp.toLocaleString()} / {XP_PER_LEVEL.toLocaleString()} XP
+              </span>
             </div>
 
             <ProgressBar
-              value={78.4}
-              label='Level 42 experience progress'
+              value={xpProgress}
+              label={`Level ${level} experience progress`}
               className={styles.progressBar}
             />
 
             <div className={styles.progressBottom}>
-              <span>Progress: 78%</span>
-              <strong>2,160 XP to Level 43</strong>
+              <span>Progress: {Math.round(xpProgress)}%</span>
+              <strong>
+                {remainingXp.toLocaleString()} XP to Level {level + 1}
+              </strong>
             </div>
           </div>
         </div>

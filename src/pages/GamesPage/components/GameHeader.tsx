@@ -25,7 +25,7 @@ function GameHeader({ game }: GameHeaderProps) {
         <span>/</span>
         <span>Games</span>
         <span>/</span>
-        <span>{genres[0].name}</span>
+        <span>{genres[0]?.name ?? labels[0] ?? 'Catalog'}</span>
         <span>/</span>
         <strong>{game.title}</strong>
       </div>
@@ -58,7 +58,7 @@ function GameHeader({ game }: GameHeaderProps) {
         </div>
         <div>
           <span className={styles.muted}>Publisher:</span>
-          <strong>{publisher.name}</strong>
+          <strong>{game.publisherName ?? publisher?.name ?? 'Not specified'}</strong>
         </div>
         <div>
           <span className={styles.muted}>Release Date:</span>

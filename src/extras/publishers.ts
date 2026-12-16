@@ -97,6 +97,6 @@ export function getPublisherById(id: PublisherId): Publisher {
 
 export function getGamePublisher(
   game: Pick<Game, 'publisherId'>,
-): Publisher {
-  return getPublisherById(game.publisherId);
+): Publisher | undefined {
+  return publishersById.get(game.publisherId);
 }

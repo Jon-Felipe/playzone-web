@@ -4,7 +4,8 @@ export type GameGenreId =
   | 'racing'
   | 'shooter'
   | 'simulation'
-  | 'strategy';
+  | 'strategy'
+  | (string & {});
 
 export interface GameGenre {
   id: GameGenreId;
@@ -22,7 +23,8 @@ export type PublisherId =
   | 'vela-interactive'
   | 'black-ridge-publishing'
   | 'turbo-works'
-  | 'emberline-studios';
+  | 'emberline-studios'
+  | (string & {});
 
 export interface Publisher {
   id: PublisherId;
@@ -49,6 +51,7 @@ export interface Game {
   releaseDate: string;
   enhancedYear?: number;
   genreIds: GameGenreId[];
+  genreNames?: string[];
   tags: string[];
   rating: ReviewRating;
   reviewCount: number;
@@ -60,8 +63,9 @@ export interface Game {
   editions: GameEdition[];
   features: GameFeature[];
   languages: SupportedLanguage[];
-  contentRating: ContentRating;
-  systemRequirements: SystemRequirements;
+  contentRating?: ContentRating;
+  systemRequirements?: SystemRequirements;
+  publisherName?: string;
 }
 
 export interface ReviewRating {
@@ -77,7 +81,7 @@ export interface GalleryImage {
 }
 
 export interface GameEdition {
-  id: GameEditionType;
+  id: GameEditionType | (string & {});
   name: string;
   description: string;
   // integer cents

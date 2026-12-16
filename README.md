@@ -81,7 +81,7 @@ npm run lint
 | `/store` | Filterable game catalog |
 | `/store/genres` | Genre discovery page |
 | `/store/publishers` | Publisher discovery page |
-| `/games/:id` | Game detail page |
+| `/games/:slug` | Game detail page |
 | `/login` | Demo sign-in experience |
 | `/register` | Account creation experience |
 | `/profile` | Player profile route; currently under development |

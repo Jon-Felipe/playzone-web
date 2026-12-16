@@ -82,9 +82,25 @@ export function getGenreById(id: GameGenreId): GameGenre {
 }
 
 export function getGameGenres(
-  game: Pick<Game, 'genreIds'>,
+  game: Pick<Game, 'genreIds' | 'genreNames'>,
 ): GameGenre[] {
-  return game.genreIds.map(getGenreById);
+  return game.genreIds.flatMap((id, index) => {
+    const genre = genresById.get(id);
+    return genre
+      ? [genre]
+      : game.genreNames?.[index]
+        ? [
+            {
+              id,
+              slug: id,
+              name: game.genreNames[index],
+              description: '',
+              image: '',
+              icon: 'grid' as const,
+            },
+          ]
+        : [];
+  });
 }
 
 export function getGameLabels(game: Pick<Game, 'genreIds' | 'tags'>): string[] {

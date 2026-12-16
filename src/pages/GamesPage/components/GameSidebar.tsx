@@ -57,50 +57,60 @@ function GameSidebar({ game }: GameSidebarProps) {
       <div className={styles.languagesCard}>
         <div className={styles.languagesSection}>
           <h4>SUPPORTED LANGUAGES</h4>
-          <div className={styles.languageTable}>
-            <div
-              className={`${styles.languageRow} ${styles.languageHeader}`}
-            >
-              <span>Language</span>
-              <span>Audio</span>
-              <span>Subtitles</span>
-            </div>
-            {game.languages.map((language) => (
-              <div className={styles.languageRow} key={language.code}>
-                <span>{language.name}</span>
-                <span className={styles.languageSupport}>
-                  {language.audio && <FiCheck aria-label="Supported" />}
-                </span>
-                <span className={styles.languageSupport}>
-                  {language.subtitles && <FiCheck aria-label="Supported" />}
-                </span>
+          {game.languages.length > 0 ? (
+            <>
+              <div className={styles.languageTable}>
+                <div
+                  className={`${styles.languageRow} ${styles.languageHeader}`}
+                >
+                  <span>Language</span>
+                  <span>Audio</span>
+                  <span>Subtitles</span>
+                </div>
+                {game.languages.map((language) => (
+                  <div className={styles.languageRow} key={language.code}>
+                    <span>{language.name}</span>
+                    <span className={styles.languageSupport}>
+                      {language.audio && <FiCheck aria-label="Supported" />}
+                    </span>
+                    <span className={styles.languageSupport}>
+                      {language.subtitles && <FiCheck aria-label="Supported" />}
+                    </span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <p className={styles.viewLanguages}>
-            Showing all {game.languages.length} supported languages
-          </p>
+              <p className={styles.viewLanguages}>
+                Showing all {game.languages.length} supported languages
+              </p>
+            </>
+          ) : (
+            <p className={styles.viewLanguages}>
+              Language information is not available yet.
+            </p>
+          )}
         </div>
       </div>
 
-      <section className={styles.contentRatingCard}>
-        <div className={styles.ratingMark}>
-          <strong>{game.contentRating.rating}</strong>
-          <span>{game.contentRating.organization}</span>
-        </div>
-        <div className={styles.ratingDetails}>
-          <h2>Mature Content Rating</h2>
-          <p>{game.contentRating.description}</p>
-          <div className={styles.ratingDescriptors}>
-            {game.contentRating.descriptors.map((descriptor) => (
-              <span key={descriptor}>{descriptor}</span>
-            ))}
+      {game.contentRating && (
+        <section className={styles.contentRatingCard}>
+          <div className={styles.ratingMark}>
+            <strong>{game.contentRating.rating}</strong>
+            <span>{game.contentRating.organization}</span>
           </div>
-        </div>
-        <span className={styles.minimumAge}>
-          {game.contentRating.minimumAge}+
-        </span>
-      </section>
+          <div className={styles.ratingDetails}>
+            <h2>Content Rating</h2>
+            <p>{game.contentRating.description}</p>
+            <div className={styles.ratingDescriptors}>
+              {game.contentRating.descriptors.map((descriptor) => (
+                <span key={descriptor}>{descriptor}</span>
+              ))}
+            </div>
+          </div>
+          <span className={styles.minimumAge}>
+            {game.contentRating.minimumAge}+
+          </span>
+        </section>
+      )}
     </>
   );
 }

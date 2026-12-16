@@ -36,7 +36,7 @@ function GameDetails({ game, edition }: GameDetailsProps) {
           <div className={styles.includedItems}>
             {edition.includedContent.map((item) => (
               <div key={item} className={styles.includedItem}>
-                <FiZap aria-hidden="true" />
+                <FiZap aria-hidden='true' />
                 <span>{item}</span>
               </div>
             ))}
@@ -65,7 +65,7 @@ function GameDetails({ game, edition }: GameDetailsProps) {
                       : undefined,
                   }}
                 >
-                  <Icon aria-hidden="true" />
+                  <Icon aria-hidden='true' />
                 </div>
                 <h3>{feature.title}</h3>
                 <p>{feature.description}</p>

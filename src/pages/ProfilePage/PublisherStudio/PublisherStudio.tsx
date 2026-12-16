@@ -68,10 +68,13 @@ function PublisherStudio() {
             <FiEdit3 aria-hidden='true' />
             Publisher settings
           </Link>
-          <button className={styles.primaryAction} type='button' disabled>
+          <Link
+            className={styles.primaryAction}
+            to='/profile/publisher/games/new'
+          >
             <FiPlus aria-hidden='true' />
             Create Game
-          </button>
+          </Link>
         </div>
       </header>
     </section>

@@ -11,6 +11,7 @@ import RegisterPage from './pages/RegisterPage/RegisterPage';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
 import SettingsPage from './pages/ProfilePage/SettingsPage/SettingsPage';
 import PublisherStudio from './pages/ProfilePage/PublisherStudio/PublisherStudio';
+import CreateGamePage from './pages/ProfilePage/PublisherStudio/CreateGamePage';
 import GamesPage from './pages/GamesPage/GamesPage';
 import GenresPage from './pages/GenresPage/GenresPage';
 import PublisherPage from './pages/PublishersPage/PublisherPage';
@@ -39,9 +40,13 @@ function App() {
                 <Route index element={<ProfilePage />} />
                 <Route path='settings' element={<SettingsPage />} />
                 <Route path='publisher' element={<PublisherStudio />} />
+                <Route
+                  path='publisher/games/new'
+                  element={<CreateGamePage />}
+                />
               </Route>
             </Route>
-            <Route path='games/:id' element={<GamesPage />} />
+            <Route path='games/:slug' element={<GamesPage />} />
             <Route path='cart' element={<CheckoutLayout />}>
               <Route index element={<CartPage />} />
               <Route element={<RequireAuth />}>

@@ -3,12 +3,20 @@ import type {
   CreatePublisherRequest,
   CreatePublisherResponse,
   Publisher,
+  PublishersQuery,
+  PublishersResponse,
 } from './publisherTypes';
 
 export const publisherApi = api.injectEndpoints({
   endpoints: (builder) => ({
     getMyPublisher: builder.query<Publisher, void>({
       query: () => '/publishers/me',
+    }),
+    getPublishers: builder.query<PublishersResponse, PublishersQuery | void>({
+      query: (params) => ({
+        url: '/publishers',
+        params: params ?? {},
+      }),
     }),
     createPublisher: builder.mutation<
       CreatePublisherResponse,
@@ -23,5 +31,8 @@ export const publisherApi = api.injectEndpoints({
   }),
 });
 
-export const { useGetMyPublisherQuery, useCreatePublisherMutation } =
-  publisherApi;
+export const {
+  useGetMyPublisherQuery,
+  useGetPublishersQuery,
+  useCreatePublisherMutation,
+} = publisherApi;

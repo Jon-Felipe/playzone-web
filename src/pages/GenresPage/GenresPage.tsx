@@ -10,28 +10,21 @@ import {
 } from 'react-icons/fi';
 import { GiCrossedSwords } from 'react-icons/gi';
 
-import { dummyGames } from '../../extras/dummy_data';
-import { gameGenres } from '../../extras/genres';
-import type { GameGenre } from '../../types/game';
+import { useGetGenresQuery } from '../../features/games/gamesApi';
 import styles from './GenresPage.module.css';
 
-const genreIcons = {
-  swords: GiCrossedSwords,
-  compass: FiCompass,
-  flag: FiFlag,
-  target: FiTarget,
+const genreIcons: Record<string, typeof FiGrid> = {
+  action: GiCrossedSwords,
+  adventure: FiCompass,
+  racing: FiFlag,
+  shooter: FiTarget,
   simulation: FiMonitor,
-  grid: FiGrid,
+  strategy: FiGrid,
 };
 
-function getGenreTitleCount(genre: GameGenre) {
-  return dummyGames.filter((game) => game.genreIds.includes(genre.id)).length;
-}
-
 function GenresPage() {
-  const activeGenres = gameGenres.filter((genre) =>
-    dummyGames.some((game) => game.genreIds.includes(genre.id)),
-  );
+  const { data: genres = [], isLoading, isError, refetch } =
+    useGetGenresQuery();
 
   return (
     <main className={styles.page}>
@@ -46,15 +39,30 @@ function GenresPage() {
             </p>
           </div>
           <span className={styles.genreCount}>
-            {activeGenres.length} genres
+            {genres.length} genres
           </span>
         </div>
       </header>
 
       <section className={styles.genreGrid} aria-label='Game genres'>
-        {activeGenres.map((genre) => {
-          const GenreIcon = genreIcons[genre.icon];
-          const titleCount = getGenreTitleCount(genre);
+        {isLoading && (
+          <div className={styles.emptyState} role='status'>
+            <h2>Loading genres...</h2>
+          </div>
+        )}
+
+        {isError && (
+          <div className={styles.emptyState} role='alert'>
+            <h2>Unable to load genres</h2>
+            <p>Please try again in a moment.</p>
+            <button type='button' onClick={() => refetch()}>
+              Try again
+            </button>
+          </div>
+        )}
+
+        {!isLoading && !isError && genres.map((genre) => {
+          const GenreIcon = genreIcons[genre.slug] ?? FiGrid;
 
           return (
             <article
@@ -67,15 +75,14 @@ function GenresPage() {
               }
             >
               <div className={styles.imageWrapper}>
-                <img
-                  src={genre.image}
-                  alt={genre.name}
-                  className={styles.genreImage}
-                />
+                {genre.image && (
+                  <img
+                    src={genre.image}
+                    alt={genre.name}
+                    className={styles.genreImage}
+                  />
+                )}
                 <div className={styles.imageOverlay} />
-                <span className={styles.titleCount}>
-                  {titleCount} {titleCount === 1 ? 'title' : 'titles'}
-                </span>
               </div>
 
               <div className={styles.cardContent}>

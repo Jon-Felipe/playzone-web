@@ -9,6 +9,7 @@ interface PaginationProps {
   firstItem: number;
   lastItem: number;
   totalItems: number;
+  itemLabel?: string;
   disabled?: boolean;
   onPageChange: (page: number) => void;
 }
@@ -55,6 +56,7 @@ function Pagination({
   firstItem,
   lastItem,
   totalItems,
+  itemLabel = 'games',
   disabled = false,
   onPageChange,
 }: PaginationProps) {
@@ -68,10 +70,10 @@ function Pagination({
     <div className={styles.pagination}>
       <div className={styles.info}>
         Showing <strong>{firstItem}–{lastItem}</strong> of{' '}
-        <strong>{totalItems}</strong> games
+        <strong>{totalItems}</strong> {itemLabel}
       </div>
 
-      <nav className={styles.controls} aria-label='Game catalog pages'>
+      <nav className={styles.controls} aria-label={`${itemLabel} pages`}>
         <button
           type='button'
           className={styles.navButton}

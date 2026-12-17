@@ -15,19 +15,26 @@ type AppThunk<ReturnType> = ThunkAction<
 
 export const addGameToCart =
   (
-    gameId: Game['id'],
-    editionId: GameEdition['id'],
+    game: Game,
+    edition: GameEdition,
   ): AppThunk<AddToCartResult> =>
   (dispatch, getState) => {
     const existingItem = getState().cart.items.find(
-      (item) => item.id === gameId,
+      (item) => item.id === game.id,
     );
 
-    if (existingItem?.editionId === editionId) {
+    if (existingItem?.editionId === edition.id) {
       return 'unchanged';
     }
 
-    dispatch(addItem({ id: gameId, editionId }));
+    dispatch(
+      addItem({
+        id: game.id,
+        editionId: edition.id,
+        game,
+        edition,
+      }),
+    );
 
     return existingItem ? 'updated' : 'added';
   };

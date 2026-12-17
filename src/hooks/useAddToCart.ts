@@ -16,7 +16,7 @@ function useAddToCart() {
       return;
     }
 
-    const result = dispatch(addGameToCart(game.id, edition.id));
+    const result = dispatch(addGameToCart(game, edition));
 
     if (result === 'unchanged') {
       toast.info(`${game.title} is already in your cart`);

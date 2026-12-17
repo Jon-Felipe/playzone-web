@@ -7,9 +7,11 @@ import type { Game, GameEdition } from '../../types/game';
 export interface CartItem {
   id: Game['id'];
   editionId: GameEdition['id'];
+  game: Game;
+  edition: GameEdition;
 }
 
-type CartItemId = CartItem;
+type CartItemId = Pick<CartItem, 'id' | 'editionId'>;
 
 interface CartState {
   items: CartItem[];

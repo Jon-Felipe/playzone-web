@@ -2,16 +2,22 @@ import { useState } from 'react';
 import { FiBookmark, FiChevronLeft, FiChevronRight, FiPlay, FiThumbsUp } from 'react-icons/fi';
 import { Link } from 'react-router';
 
-import { dummyGames } from '../../../../extras/dummy_data';
 import { getGameLabels } from '../../../../extras/genres';
-import { formatPrice } from '../../../../extras/helpers';
+import { formatPrice, getGamePricing } from '../../../../extras/helpers';
+import type { Game } from '../../../../types/game';
 import styles from './FeaturedSpotlight.module.css';
 
-function FeaturedSpotlight() {
+interface FeaturedSpotlightProps {
+  games: Game[];
+}
+
+function FeaturedSpotlight({ games }: FeaturedSpotlightProps) {
   const [featuredGameIndex, setFeaturedGameIndex] = useState(0);
-  const highlights = dummyGames.slice(0, 5);
+  const highlights = games.slice(0, 5);
   const featuredGame = highlights[featuredGameIndex];
-  const edition = featuredGame.editions[0];
+  if (!featuredGame) return null;
+
+  const { price } = getGamePricing(featuredGame);
   const labels = getGameLabels(featuredGame);
 
   return (
@@ -46,10 +52,12 @@ function FeaturedSpotlight() {
 
             <div className={styles.actions}>
               <div className={styles.priceBox}>
-                <span className={styles.price}>{formatPrice(edition.price)}</span>
+                <span className={styles.price}>
+                  {price === undefined ? 'Price unavailable' : formatPrice(price)}
+                </span>
               </div>
               <Link
-                to={`/games/${featuredGame.id}`}
+                to={`/games/${featuredGame.slug}`}
                 className={styles.exploreButton}
               >
                 <FiPlay aria-hidden='true' />
@@ -83,7 +91,7 @@ function FeaturedSpotlight() {
 
         <div className={styles.highlightList}>
           {highlights.map((game, index) => {
-            const gameEdition = game.editions[0];
+            const pricing = getGamePricing(game);
 
             return (
               <button
@@ -108,7 +116,9 @@ function FeaturedSpotlight() {
                       {game.rating.percentage}%
                     </span>
                     <span className={styles.highlightPrice}>
-                      {formatPrice(gameEdition.price)}
+                      {pricing.price === undefined
+                        ? 'Price unavailable'
+                        : formatPrice(pricing.price)}
                     </span>
                   </div>
                 </div>

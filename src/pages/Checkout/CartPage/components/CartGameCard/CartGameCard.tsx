@@ -37,7 +37,7 @@ function CartGameCard({ item, game, edition }: CartGameCardProps) {
           <div>
             <span className={styles.editionName}>{edition.name}</span>
             <h2>{game.title}</h2>
-            {edition.id !== 'standard' && (
+            {edition.slug !== 'standard' && (
               <p className={styles.includedContent}>
                 Includes: {edition.includedContent.slice(1).join(', ')}
               </p>

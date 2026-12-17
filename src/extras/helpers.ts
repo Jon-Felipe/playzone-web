@@ -25,19 +25,23 @@ const releaseDateFormatter = new Intl.DateTimeFormat('en', {
 
 export function getDefaultEdition(game: Game) {
   return (
-    game.editions.find((edition) => edition.id === 'standard') ??
+    game.editions.find((edition) => edition.slug === 'standard') ??
     game.editions[0]
   );
 }
 
 export function getGamePricing(game: Game) {
   const edition = getDefaultEdition(game);
-  const price = edition?.price ?? 0;
+  const price = edition?.price ?? game.standardEdition?.price;
 
   return {
     price,
-    discount: edition?.discountPercentage ?? 0,
-    originalPrice: edition?.originalPrice ?? price,
+    discount:
+      edition?.discountPercentage ??
+      game.standardEdition?.discountPercentage ??
+      0,
+    originalPrice:
+      edition?.originalPrice ?? game.standardEdition?.originalPrice ?? price ?? 0,
   };
 }
 

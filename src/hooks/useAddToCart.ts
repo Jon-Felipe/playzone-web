@@ -10,6 +10,12 @@ function useAddToCart() {
 
   return (game: Game, selectedEdition?: GameEdition) => {
     const edition = selectedEdition ?? getDefaultEdition(game);
+
+    if (!edition) {
+      toast.error(`${game.title} is not currently available for purchase`);
+      return;
+    }
+
     const result = dispatch(addGameToCart(game.id, edition.id));
 
     if (result === 'unchanged') {

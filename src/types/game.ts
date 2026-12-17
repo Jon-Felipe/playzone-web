@@ -39,8 +39,6 @@ export interface Publisher {
   website?: string;
 }
 
-export type GameEditionType = 'standard' | 'ultimate';
-
 export interface Game {
   id: string;
   title: string;
@@ -66,6 +64,14 @@ export interface Game {
   contentRating?: ContentRating;
   systemRequirements?: SystemRequirements;
   publisherName?: string;
+  standardEdition?: StandardEditionSummary;
+}
+
+export interface StandardEditionSummary {
+  price: number;
+  originalPrice: number;
+  currency: string;
+  discountPercentage: number;
 }
 
 export interface ReviewRating {
@@ -81,7 +87,8 @@ export interface GalleryImage {
 }
 
 export interface GameEdition {
-  id: GameEditionType | (string & {});
+  id: string;
+  slug: string;
   name: string;
   description: string;
   // integer cents

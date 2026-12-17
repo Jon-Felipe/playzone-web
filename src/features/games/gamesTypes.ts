@@ -95,6 +95,30 @@ export interface ApiSystemRequirement {
   directX?: string;
 }
 
+export interface StandardEditionSummary {
+  price: number;
+  originalPrice: number;
+  currency: string;
+  discountPercentage: number;
+}
+
+export interface GameListItem {
+  id: string;
+  title: string;
+  slug: string;
+  subtitle: string | null;
+  description: string;
+  developer: string;
+  releaseDate: string;
+  enhancedYear: number | null;
+  coverImage: string;
+  status: 'published';
+  publisherId: string;
+  createdAt: string;
+  updatedAt: string;
+  standardEdition: StandardEditionSummary | null;
+}
+
 export interface GamesQuery {
   search?: string;
   page?: number;
@@ -103,7 +127,7 @@ export interface GamesQuery {
 }
 
 export interface GamesResponse {
-  items: ApiGame[];
+  items: GameListItem[];
   page: number;
   limit: number;
   total: number;

@@ -2,6 +2,37 @@
   padding: var(--spacing-xl) var(--spacing-2xl);
 }
 
+.status {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-2xl);
+  text-align: center;
+}
+
+.status > span {
+  color: var(--primary-light);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.status p {
+  color: var(--text-muted);
+}
+
+.status button {
+  margin-top: var(--spacing-md);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+}
+
 @media (max-width: 1100px) {
   .page {
     padding-inline: var(--spacing-lg);

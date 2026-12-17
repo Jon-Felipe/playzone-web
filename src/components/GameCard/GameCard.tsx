@@ -100,7 +100,9 @@ function GameCard({ game }: GameCardProps) {
                 </span>
               )}
 
-              <span className={styles.cardPrice}>{formatPrice(price)}</span>
+              <span className={styles.cardPrice}>
+                {price === undefined ? 'Price unavailable' : formatPrice(price)}
+              </span>
             </div>
           </div>
 

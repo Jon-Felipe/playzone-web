@@ -2,10 +2,17 @@ import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router';
 
 import GameCollection from '../../../../components/GameCollection/GameCollection';
-import { dummyGames } from '../../../../extras/dummy_data';
+import type { Game } from '../../../../types/game';
 import styles from './PopularGames.module.css';
 
-function PopularGames() {
+interface PopularGamesProps {
+  games: Game[];
+}
+
+function PopularGames({ games }: PopularGamesProps) {
+  const popularGames = games.slice(0, 4);
+  if (!popularGames.length) return null;
+
   return (
     <section className={styles.popularSection}>
       <div className={styles.sectionHeader}>
@@ -19,7 +26,7 @@ function PopularGames() {
         </Link>
       </div>
 
-      <GameCollection games={dummyGames.slice(0, 4)} view='grid' />
+      <GameCollection games={popularGames} view='grid' />
     </section>
   );
 }

@@ -2,17 +2,22 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 
 import AddToCartButton from '../../../../components/AddToCartButton/AddToCartButton';
-import { dummyGames } from '../../../../extras/dummy_data';
 import { getGameLabels } from '../../../../extras/genres';
 import { formatPrice, getGamePricing } from '../../../../extras/helpers';
+import type { Game } from '../../../../types/game';
 import styles from './TrendingGames.module.css';
 
 const tabs = ['Top Sellers', 'New Releases', 'Upcoming', 'Indie Gems'];
 const badges = ['Top Rated', 'Trending', 'Popular', 'Featured'];
 
-function TrendingGames() {
+interface TrendingGamesProps {
+  games: Game[];
+}
+
+function TrendingGames({ games }: TrendingGamesProps) {
   const [activeTabIndex, setActiveTabIndex] = useState(0);
-  const trendingGames = dummyGames.slice(0, 4);
+  const trendingGames = games.slice(0, 4);
+  if (!trendingGames.length) return null;
 
   return (
     <section className={styles.trendingSection}>
@@ -49,7 +54,7 @@ function TrendingGames() {
           return (
             <article className={styles.trendingCard} key={game.id}>
               <Link
-                to={`/games/${game.id}`}
+                to={`/games/${game.slug}`}
                 className={styles.trendingImageLink}
               >
                 <div className={styles.imageWrapper}>
@@ -64,7 +69,7 @@ function TrendingGames() {
               </Link>
 
               <div className={styles.trendingGameInfo}>
-                <Link to={`/games/${game.id}`} className={styles.gameName}>
+                <Link to={`/games/${game.slug}`} className={styles.gameName}>
                   {game.title}
                 </Link>
                 <p className={styles.developer}>
@@ -79,7 +84,7 @@ function TrendingGames() {
                 </div>
                 <div className={styles.cardBottom}>
                   <span className={styles.trendingPrice}>
-                    {formatPrice(price)}
+                    {price === undefined ? 'Price unavailable' : formatPrice(price)}
                   </span>
                   <AddToCartButton game={game} className={styles.cartButton} />
                 </div>

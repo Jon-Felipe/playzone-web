@@ -8,8 +8,7 @@ import GameCollection, {
 import FilterSection from '../../components/FilterSection/FilterSection';
 import Pagination from '../../components/Pagination/Pagination';
 
-// extras
-import { dummyGames } from '../../extras/dummy_data';
+import { apiGameListItemToGame } from '../../features/games/gameMappers';
 import useToggleList from '../../hooks/useToggleList';
 import styles from './StorePage.module.css';
 import {
@@ -23,25 +22,8 @@ import {
   FiRefreshCw,
 } from 'react-icons/fi';
 import { useGetGamesQuery } from '../../features/games/gamesApi';
-import type { ApiGame } from '../../features/games/gamesTypes';
-import type { Game } from '../../types/game';
 
-const fallbackGame = dummyGames[0];
 const gamesPerPage = 6;
-
-function toStoreGame(game: ApiGame): Game {
-  return {
-    ...fallbackGame,
-    id: game.id,
-    title: game.title,
-    slug: game.slug,
-    subtitle: game.subtitle ?? 'A new gaming experience',
-    developer: game.developer,
-    releaseDate: game.releaseDate.slice(0, 10),
-    description: game.description,
-    coverImage: game.coverImage,
-  };
-}
 
 function StorePage() {
   const {
@@ -61,7 +43,7 @@ function StorePage() {
     refetch,
   } = useGetGamesQuery({ page, limit: gamesPerPage });
 
-  const games = gamesResponse?.items.map(toStoreGame) ?? [];
+  const games = gamesResponse?.items.map(apiGameListItemToGame) ?? [];
   const totalGames = gamesResponse?.total ?? 0;
   const firstGame =
     totalGames === 0

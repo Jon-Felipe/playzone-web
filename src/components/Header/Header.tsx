@@ -11,7 +11,7 @@ import {
 // extras
 import styles from './Header.module.css';
 import { useAppSelector } from '../../app/hooks';
-import { selectCartCount } from '../../features/cart/cartSelectors';
+import { useCart } from '../../features/cart/useCart';
 
 function getNavLinkClassName({ isActive }: { isActive: boolean }) {
   return `${styles.navLink} ${isActive ? styles.active : ''}`;
@@ -25,7 +25,7 @@ function Header() {
       .filter(Boolean)
       .join(' ') ||
     'Player';
-  const cartItemCount = useAppSelector(selectCartCount);
+  const { itemCount: cartItemCount } = useCart();
   const { pathname } = useLocation();
   const [isStoreMenuOpen, setIsStoreMenuOpen] = useState(false);
   const storeMenuRef = useRef<HTMLDivElement>(null);

@@ -9,7 +9,7 @@ import {
 import { FaApplePay, FaCcVisa, FaCcMastercard, FaPaypal } from 'react-icons/fa';
 
 import { useAppDispatch, useAppSelector } from '../../../../app/hooks';
-import { selectOrderTotals } from '../../../../features/cart/cartSelectors';
+import { useCart } from '../../../../features/cart/useCart';
 import { completeStep } from '../../../../features/cart/cartSlice';
 import { formatPrice } from '../../../../extras/helpers';
 import styles from './OrderSummary.module.css';
@@ -59,8 +59,14 @@ function OrderSummary() {
   const dispatch = useAppDispatch();
   const { pathname } = useLocation();
   const isLoggedIn = useAppSelector((state) => state.user.isLoggedIn);
-  const { itemCount, subtotal, tax, total, xp } =
-    useAppSelector(selectOrderTotals);
+  const {
+    itemCount,
+    subtotal,
+    tax,
+    total,
+    xp,
+    hasUnavailableItems,
+  } = useCart();
   const action = proceedRoutes[pathname] ?? proceedRoutes['/cart'];
   const isCartEmpty = itemCount === 0;
   const requiresLogin = !isCartEmpty && !isLoggedIn;
@@ -99,9 +105,13 @@ function OrderSummary() {
         <strong>{formatPrice(total)}</strong>
       </div>
 
-      {isCartEmpty ? (
-        <button type='button' className={styles.proceedButton} disabled>
-          {action.label}
+      {isCartEmpty || hasUnavailableItems ? (
+        <button
+          type='button'
+          className={styles.proceedButton}
+          disabled
+        >
+          {hasUnavailableItems ? 'Resolve unavailable items' : action.label}
           <FiArrowRight aria-hidden='true' />
         </button>
       ) : (

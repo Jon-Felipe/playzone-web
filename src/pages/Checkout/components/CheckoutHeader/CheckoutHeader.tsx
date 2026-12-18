@@ -3,12 +3,12 @@ import { NavLink } from 'react-router';
 import { FiCheck, FiMinus } from 'react-icons/fi';
 
 import { useAppSelector } from '../../../../app/hooks';
-import { selectCartCount } from '../../../../features/cart/cartSelectors';
+import { useCart } from '../../../../features/cart/useCart';
 import { checkoutSteps, isStepUnlocked } from '../../../../extras/checkoutSteps';
 import styles from './CheckoutHeader.module.css';
 
 function CheckoutHeader() {
-  const itemCount = useAppSelector(selectCartCount);
+  const { itemCount } = useCart();
   const cartStep = useAppSelector((state) => state.cart.cartStep);
 
   return (

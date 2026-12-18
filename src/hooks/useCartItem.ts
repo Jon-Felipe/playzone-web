@@ -1,10 +1,13 @@
-import { useAppSelector } from '../app/hooks';
 import type { Game } from '../types/game';
+import { useCart } from '../features/cart/useCart';
 
 function useCartItem(gameId: Game['id']) {
-  return useAppSelector((state) =>
-    state.cart.items.find((item) => item.id === gameId),
-  );
+  const { lines } = useCart();
+  const line = lines.find((item) => item.game.id === gameId);
+
+  return line
+    ? { id: line.game.id, editionId: line.edition.id }
+    : undefined;
 }
 
 export default useCartItem;

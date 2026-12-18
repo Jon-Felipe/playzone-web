@@ -1,21 +1,25 @@
 import { FiBookmark, FiGift, FiTrash2 } from 'react-icons/fi';
 
-import { useAppDispatch } from '../../../../../app/hooks';
-import { removeItem } from '../../../../../features/cart/cartSlice';
-import type { CartItem } from '../../../../../features/cart/cartSlice';
 import type { Game, GameEdition } from '../../../../../types/game';
 import { formatPrice, getDiscount } from '../../../../../extras/helpers';
 import { getGameLabels } from '../../../../../extras/genres';
 import styles from './CartGameCard.module.css';
 
 interface CartGameCardProps {
-  item: CartItem;
   game: Game;
   edition: GameEdition;
+  availabilityReason: string | null;
+  isRemoving: boolean;
+  onRemove: () => void;
 }
 
-function CartGameCard({ item, game, edition }: CartGameCardProps) {
-  const dispatch = useAppDispatch();
+function CartGameCard({
+  game,
+  edition,
+  availabilityReason,
+  isRemoving,
+  onRemove,
+}: CartGameCardProps) {
   const discount = getDiscount(edition);
   const labels = getGameLabels(game);
 
@@ -41,6 +45,9 @@ function CartGameCard({ item, game, edition }: CartGameCardProps) {
               <p className={styles.includedContent}>
                 Includes: {edition.includedContent.slice(1).join(', ')}
               </p>
+            )}
+            {availabilityReason && (
+              <p className={styles.includedContent}>{availabilityReason}</p>
             )}
           </div>
 
@@ -73,11 +80,8 @@ function CartGameCard({ item, game, edition }: CartGameCardProps) {
             <button
               type='button'
               className={styles.removeButton}
-              onClick={() =>
-                dispatch(
-                  removeItem({ id: item.id, editionId: item.editionId }),
-                )
-              }
+              onClick={onRemove}
+              disabled={isRemoving}
             >
               <FiTrash2 aria-hidden='true' />
               <span>Remove</span>

@@ -96,6 +96,9 @@ export interface ApiSystemRequirement {
 }
 
 export interface StandardEditionSummary {
+  id: string;
+  slug: 'standard';
+  name: string;
   price: number;
   originalPrice: number;
   currency: string;

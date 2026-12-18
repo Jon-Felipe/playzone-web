@@ -113,7 +113,15 @@ export function apiGameListItemToGame(game: GameListItem): Game {
     description: game.description,
     coverImage: game.coverImage,
     gallery: [],
-    editions: [],
+    editions: game.standardEdition
+      ? [
+          {
+            ...game.standardEdition,
+            description: '',
+            includedContent: [],
+          },
+        ]
+      : [],
     features: [],
     languages: [],
     standardEdition: game.standardEdition ?? undefined,

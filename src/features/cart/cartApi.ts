@@ -1,5 +1,9 @@
 import { api } from '../../app/api/api';
-import type { AddCartItemRequest, ApiCart } from './cartTypes';
+import type {
+  AddCartItemRequest,
+  ApiCart,
+  MergeCartRequest,
+} from './cartTypes';
 
 export const cartApi = api.injectEndpoints({
   endpoints: (builder) => ({
@@ -15,7 +19,19 @@ export const cartApi = api.injectEndpoints({
       }),
       invalidatesTags: ['Cart'],
     }),
+    mergeCart: builder.mutation<ApiCart, MergeCartRequest>({
+      query: (body) => ({
+        url: '/cart/merge',
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Cart'],
+    }),
   }),
 });
 
-export const { useGetCartQuery, useAddCartItemMutation } = cartApi;
+export const {
+  useGetCartQuery,
+  useAddCartItemMutation,
+  useMergeCartMutation,
+} = cartApi;

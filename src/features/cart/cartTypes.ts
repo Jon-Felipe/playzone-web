@@ -42,3 +42,7 @@ export interface AddCartItemRequest {
   quantity: number;
 }
 
+export interface MergeCartRequest {
+  items: AddCartItemRequest[];
+}
+

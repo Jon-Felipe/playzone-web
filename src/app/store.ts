@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import cartReducer from '../features/cart/cartSlice';
 import userReducer from '../features/user/userSlice';
 import { api } from './api/api';
+import { GUEST_CART_STORAGE_KEY } from '../features/cart/cartSlice';
 
 export const store = configureStore({
   reducer: {
@@ -11,6 +12,14 @@ export const store = configureStore({
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(api.middleware),
+});
+
+store.subscribe(() => {
+  const { items, cartStep } = store.getState().cart;
+  localStorage.setItem(
+    GUEST_CART_STORAGE_KEY,
+    JSON.stringify({ items, cartStep }),
+  );
 });
 
 // Infer the `RootState`, `AppDispatch`, and `AppStore` types from the store itself

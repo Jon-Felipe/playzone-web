@@ -18,10 +18,37 @@ interface CartState {
   cartStep: number;
 }
 
-const initialState: CartState = {
-  items: [],
-  cartStep: 0,
-};
+export const GUEST_CART_STORAGE_KEY = 'playzone-guest-cart';
+
+function loadInitialState(): CartState {
+  const storedCart = localStorage.getItem(GUEST_CART_STORAGE_KEY);
+
+  if (!storedCart) return { items: [], cartStep: 0 };
+
+  try {
+    const parsed: unknown = JSON.parse(storedCart);
+
+    if (
+      typeof parsed === 'object' &&
+      parsed !== null &&
+      'items' in parsed &&
+      Array.isArray(parsed.items) &&
+      'cartStep' in parsed &&
+      typeof parsed.cartStep === 'number'
+    ) {
+      return {
+        items: parsed.items as CartItem[],
+        cartStep: parsed.cartStep,
+      };
+    }
+  } catch {
+    localStorage.removeItem(GUEST_CART_STORAGE_KEY);
+  }
+
+  return { items: [], cartStep: 0 };
+}
+
+const initialState: CartState = loadInitialState();
 
 const cartSlice = createSlice({
   name: 'cart',

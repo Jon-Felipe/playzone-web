@@ -39,7 +39,7 @@ export function useCart() {
       itemCount: localLines.length,
       subtotal: totals.subtotal,
       tax: totals.tax,
-      discount: 0,
+      discount: totals.discount,
       hasUnavailableItems: false,
       total: totals.total,
       xp: totals.xp,

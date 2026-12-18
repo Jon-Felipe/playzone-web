@@ -25,8 +25,10 @@ import {
 } from 'react-icons/fa';
 
 // extras
-import { useAppDispatch } from '../../app/hooks';
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { useLoginMutation } from '../../features/auth/authApi';
+import { useMergeCartMutation } from '../../features/cart/cartApi';
+import { clearCart } from '../../features/cart/cartSlice';
 import { setUser } from '../../features/user/userSlice';
 import styles from './LoginPage.module.css';
 
@@ -70,10 +72,12 @@ function getLoginErrorMessage(error: unknown) {
 
 function LoginPage() {
   const dispatch = useAppDispatch();
+  const guestCartItems = useAppSelector((state) => state.cart.items);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const returnTo = getSafeReturnTo(searchParams.get('returnTo'));
   const [login, { isLoading }] = useLoginMutation();
+  const [mergeCart, { isLoading: isMerging }] = useMergeCartMutation();
 
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
@@ -92,6 +96,32 @@ function LoginPage() {
         password,
       }).unwrap();
       localStorage.setItem('playzone-access-token', response.accessToken);
+
+      if (guestCartItems.length > 0) {
+        if (guestCartItems.length > 100) {
+          localStorage.removeItem('playzone-access-token');
+          toast.error(
+            'Your guest cart has more than 100 items. Remove some items before signing in.',
+          );
+          return;
+        }
+
+        try {
+          await mergeCart({
+            items: guestCartItems.map((item) => ({
+              gameEditionId: item.editionId,
+              quantity: 1,
+            })),
+          }).unwrap();
+          dispatch(clearCart());
+        } catch {
+          localStorage.removeItem('playzone-access-token');
+          toast.error(
+            'Unable to merge your guest cart. Your items were kept; please try again.',
+          );
+          return;
+        }
+      }
 
       dispatch(setUser(response.user));
       toast.success('Successfully logged in!');
@@ -205,10 +235,14 @@ function LoginPage() {
               <button
                 className={styles.loginButton}
                 type='submit'
-                disabled={isLoading}
+                disabled={isLoading || isMerging}
               >
-                {isLoading ? 'Authenticating...' : 'Sign In to PLAYZONE'}
-                {!isLoading && <FiArrowRight />}
+                {isLoading
+                  ? 'Authenticating...'
+                  : isMerging
+                    ? 'Merging cart...'
+                    : 'Sign In to PLAYZONE'}
+                {!isLoading && !isMerging && <FiArrowRight />}
               </button>
 
               {/* SOCIAL LOGIN */}

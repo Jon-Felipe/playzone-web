@@ -1,19 +1,28 @@
 import type { Game, GameEdition } from '../types/game';
 
-const TAX_RATE = 0.08;
 const XP_PER_DOLLAR = 10;
 
 // all prices are integer cents
 export function getOrderTotals(lines: { edition: GameEdition }[]) {
-  const subtotal = lines.reduce((total, line) => total + line.edition.price, 0);
-  const tax = Math.round(subtotal * TAX_RATE);
+  const subtotal = lines.reduce(
+    (total, line) => total + line.edition.originalPrice,
+    0,
+  );
+  const discount = lines.reduce(
+    (total, line) =>
+      total +
+      Math.max(line.edition.originalPrice - line.edition.price, 0),
+    0,
+  );
+  const total = subtotal - discount;
 
   return {
     itemCount: lines.length,
     subtotal,
-    tax,
-    total: subtotal + tax,
-    xp: Math.floor((subtotal / 100) * XP_PER_DOLLAR),
+    discount,
+    tax: 0,
+    total,
+    xp: Math.floor((total / 100) * XP_PER_DOLLAR),
   };
 }
 

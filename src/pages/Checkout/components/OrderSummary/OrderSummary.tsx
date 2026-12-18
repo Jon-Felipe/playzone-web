@@ -62,6 +62,7 @@ function OrderSummary() {
   const {
     itemCount,
     subtotal,
+    discount,
     tax,
     total,
     xp,
@@ -87,6 +88,12 @@ function OrderSummary() {
           <span>Items ({itemCount})</span>
           <strong>{formatPrice(subtotal)}</strong>
         </div>
+        {discount > 0 && (
+          <div>
+            <span>Discount</span>
+            <strong>-{formatPrice(discount)}</strong>
+          </div>
+        )}
         <div>
           <span>Estimated sales tax</span>
           <strong>{formatPrice(tax)}</strong>
